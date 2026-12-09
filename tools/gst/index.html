@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7fc">
+  <meta name="description" content="Calculate GST, inclusive and exclusive prices with tax breakdown.">
+  <title>GST Calculator - ToolNest</title>
+  <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/tool.css">
+</head>
+
+<body data-tool="gst">
+
+  <header class="topbar">
+    <nav class="nav">
+      <a href="../../index.html" class="logo">Tool<span>Nest.</span></a>
+
+      <div class="nav-right">
+        <a href="../../index.html#toolsSection" class="nav-link">Explore Tools</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container workspace">
+
+    <a class="back-btn" href="../../index.html">← Back to all tools</a>
+
+    <div class="workspace-heading">
+      <div class="eyebrow">TOOLNEST / FINANCE</div>
+      <h1>GST Calculator</h1>
+      <p>Calculate GST, inclusive and exclusive prices with tax breakdown.</p>
+    </div>
+
+    <div class="workspace-layout">
+
+      <div class="workspace-left">
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div class="tool-icon">🧾</div>
+            <div>
+              <h3>Enter your details</h3>
+              <p>Fill in the information below.</p>
+            </div>
+          </div>
+
+          <div id="toolFields">
+      <label class="field-label" for="gstAmount">Amount (₹)</label>
+      <input class="field" type="number" id="gstAmount" placeholder="e.g. 1000" min="0" step="0.01">
+
+      <label class="field-label" for="gstRate">GST rate</label>
+      <select class="field" id="gstRate">
+        <option value="5">5%</option>
+        <option value="12">12%</option>
+        <option value="18" selected>18%</option>
+        <option value="28">28%</option>
+      </select>
+
+      <label class="field-label" for="gstMode">Calculation mode</label>
+      <select class="field" id="gstMode">
+        <option value="exclusive">Add GST (Exclusive)</option>
+        <option value="inclusive">Remove GST (Inclusive)</option>
+      </select>
+
+      <label class="field-label" for="gstType">Tax type</label>
+      <select class="field" id="gstType">
+        <option value="intra">CGST + SGST</option>
+        <option value="inter">IGST</option>
+      </select>
+
+      <div class="action-row">
+        <button class="btn btn-primary" id="calculate">Calculate GST →</button>
+        <button class="btn btn-secondary" id="reset">Reset</button>
+      </div>
+    </div>
+
+          <p class="hint">
+            Your inputs are processed locally in your browser.
+          </p>
+        </section>
+
+        <section class="quick-card">
+          <h4>✦ How it works</h4>
+          <p>Enter an amount, select GST rate, calculation mode and tax type.</p>
+        </section>
+
+      </div>
+
+      <div class="workspace-right">
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div class="tool-icon">✨</div>
+            <div>
+              <h3>Your result</h3>
+              <p>Calculated just for you.</p>
+            </div>
+          </div>
+
+          <div id="resultContent" class="result-placeholder">
+    <div>
+      <span>✧</span>
+      Your result will appear here.
+      <br>Enter your details to get started.
+    </div>
+  </div>
+
+          <button class="btn btn-outline hidden" id="copyResult">
+            ▣ Copy result
+          </button>
+        </section>
+
+        <section class="quick-card">
+          <h4>🔒 Your privacy matters</h4>
+          <p>Your entries stay in your browser. This version does not send calculator inputs to a server.</p>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer id="footer">
+    <div class="logo">Tool<span>Nest.</span></div>
+    <p>Useful tools. A simpler digital life.</p>
+
+    <div class="footer-links">
+      <a href="../../about.html">About</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="../../contact.html">Contact</a>
+    </div>
+
+    <p>© 2026 ToolNest. All rights reserved.</p>
+  </footer>
+
+  <script type="module" src="../../js/pages/tool.js"></script>
+</body>
+</html>

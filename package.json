@@ -1,0 +1,11 @@
+{
+  "name": "toolnest",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ToolNest - free all-in-one online tools (static site, no dependencies)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "python3 -m http.server 8080"
+  }
+}

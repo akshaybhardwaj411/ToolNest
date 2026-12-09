@@ -1,41 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f7fc">
-<title>Contact Us - ToolNest</title>
-<link rel="stylesheet" href="style.css">
-<style>
-.contact-page{max-width:850px;margin:55px auto;padding:0 22px 70px}
-.contact-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;margin-top:25px}
-.contact-page h1{font:700 38px 'Space Grotesk',sans-serif;margin-bottom:12px}
-.contact-page h2{font:700 20px 'Space Grotesk',sans-serif;margin:25px 0 10px}
-.contact-page p{color:var(--muted);line-height:1.8;font-size:14px}
-.contact-tag{color:var(--primary);font-size:12px;font-weight:800;letter-spacing:1px}
-.contact-note{background:var(--background);border:1px solid var(--border);padding:16px;border-radius:12px;margin-top:20px}
-@media(max-width:520px){.contact-card{padding:21px}.contact-page h1{font-size:30px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7fc">
+  <meta name="description" content="Contact ToolNest for feedback, suggestions or help with a tool.">
+  <title>Contact Us - ToolNest</title>
+  <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/content.css">
 </head>
+
 <body>
 
-<header class="topbar">
-<nav class="nav">
-<a href="index.html" class="logo">Tool<span>Nest.</span></a>
-<a href="index.html" class="nav-link">← Back to tools</a>
-</nav>
-</header>
+  <header class="topbar">
+    <nav class="nav">
+      <a href="./index.html" class="logo">Tool<span>Nest.</span></a>
 
-<main class="contact-page">
-<div class="contact-tag">GET IN TOUCH</div>
+      <div class="nav-right">
+        <a href="./index.html#toolsSection" class="nav-link">Explore Tools</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
+      </div>
+    </nav>
+  </header>
+
+<main class="doc-page">
+<div class="doc-tag">GET IN TOUCH</div>
 <h1>Contact Us</h1>
 <p>We would love to hear your feedback, suggestions and questions.</p>
 
-<section class="contact-card">
+<section class="doc-card">
 <h2>How can we help?</h2>
 <p>If you find an issue with a tool, have an idea for a new feature, or want to share feedback about ToolNest, you can contact us by email.</p>
 
-<div class="contact-note">
+<div class="doc-note">
 <strong>Send us an email</strong>
 <p>Our official contact email will be added here before the website launch.</p>
 </div>
@@ -51,11 +53,20 @@
 </section>
 </main>
 
-<footer>
-<div class="logo">Tool<span>Nest.</span></div>
-<p>Useful tools. A simpler digital life.</p>
-<p>© 2026 ToolNest. All rights reserved.</p>
-</footer>
 
+  <footer id="footer">
+    <div class="logo">Tool<span>Nest.</span></div>
+    <p>Useful tools. A simpler digital life.</p>
+
+    <div class="footer-links">
+      <a href="./about.html">About</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./contact.html">Contact</a>
+    </div>
+
+    <p>© 2026 ToolNest. All rights reserved.</p>
+  </footer>
+
+  <script type="module" src="./js/pages/static.js"></script>
 </body>
 </html>

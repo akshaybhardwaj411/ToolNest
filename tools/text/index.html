@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7fc">
+  <meta name="description" content="Transform your text into the format you need.">
+  <title>Text Case Converter - ToolNest</title>
+  <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/tool.css">
+</head>
+
+<body data-tool="text">
+
+  <header class="topbar">
+    <nav class="nav">
+      <a href="../../index.html" class="logo">Tool<span>Nest.</span></a>
+
+      <div class="nav-right">
+        <a href="../../index.html#toolsSection" class="nav-link">Explore Tools</a>
+        <a href="../../about.html" class="nav-link">About</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container workspace">
+
+    <a class="back-btn" href="../../index.html">← Back to all tools</a>
+
+    <div class="workspace-heading">
+      <div class="eyebrow">TOOLNEST / TEXT TOOLS</div>
+      <h1>Text Case Converter</h1>
+      <p>Transform your text into the format you need.</p>
+    </div>
+
+    <div class="workspace-layout">
+
+      <div class="workspace-left">
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div class="tool-icon">🔠</div>
+            <div>
+              <h3>Enter your details</h3>
+              <p>Fill in the information below.</p>
+            </div>
+          </div>
+
+          <div id="toolFields">
+      <label class="field-label" for="caseText">Your text</label>
+      <textarea class="field" id="caseText" placeholder="Type or paste your text..."></textarea>
+
+      <div class="action-row">
+        <button class="btn btn-primary" id="upper">UPPERCASE</button>
+        <button class="btn btn-secondary" id="lower">lowercase</button>
+        <button class="btn btn-outline" id="reset">Clear</button>
+      </div>
+    </div>
+
+          <p class="hint">
+            Your inputs are processed locally in your browser.
+          </p>
+        </section>
+
+        <section class="quick-card">
+          <h4>✦ How it works</h4>
+          <p>Enter your text and choose the conversion you need.</p>
+        </section>
+
+      </div>
+
+      <div class="workspace-right">
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div class="tool-icon">✨</div>
+            <div>
+              <h3>Your result</h3>
+              <p>Calculated just for you.</p>
+            </div>
+          </div>
+
+          <div id="resultContent" class="result-placeholder">
+    <div>
+      <span>✧</span>
+      Your result will appear here.
+      <br>Enter your details to get started.
+    </div>
+  </div>
+
+          <button class="btn btn-outline hidden" id="copyResult">
+            ▣ Copy result
+          </button>
+        </section>
+
+        <section class="quick-card">
+          <h4>🔒 Your privacy matters</h4>
+          <p>Your entries stay in your browser. This version does not send calculator inputs to a server.</p>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer id="footer">
+    <div class="logo">Tool<span>Nest.</span></div>
+    <p>Useful tools. A simpler digital life.</p>
+
+    <div class="footer-links">
+      <a href="../../about.html">About</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="../../contact.html">Contact</a>
+    </div>
+
+    <p>© 2026 ToolNest. All rights reserved.</p>
+  </footer>
+
+  <script type="module" src="../../js/pages/tool.js"></script>
+</body>
+</html>

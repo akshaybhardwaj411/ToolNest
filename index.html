@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,98 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f7fc">
   <meta name="description" content="ToolNest offers free online calculators, student tools, text converters and PDF tools. Merge and manage PDFs easily on mobile.">
-  <title>ToolNest - Free Online Tools & PDF Toolkit</title>
-  <link rel="stylesheet" href="style.css">
-
-  <style>
-    .pdf-feature {
-      margin-top: 28px;
-      padding: 20px;
-      border: 1px solid #e8e3ff;
-      border-radius: 18px;
-      background: linear-gradient(120deg, #f1edff, #ffffff);
-    }
-
-    .pdf-feature-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .pdf-feature-content {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .pdf-feature-icon {
-      width: 54px;
-      height: 54px;
-      min-width: 54px;
-      display: grid;
-      place-items: center;
-      border-radius: 15px;
-      background: #e8e0ff;
-      font-size: 27px;
-    }
-
-    .pdf-feature h3 {
-      margin: 0 0 6px;
-      font-size: 17px;
-    }
-
-    .pdf-feature p {
-      margin: 0;
-      color: #77738b;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .pdf-feature-arrow {
-      color: #7655dc;
-      font-size: 25px;
-      font-weight: bold;
-    }
-
-    .pdf-feature-label {
-      display: inline-block;
-      margin-top: 9px;
-      padding: 4px 9px;
-      border-radius: 20px;
-      background: #e8e0ff;
-      color: #6848c8;
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    .pdf-feature-link:active {
-      opacity: 0.75;
-    }
-  </style>
+  <title>ToolNest - Free Online Tools &amp; PDF Toolkit</title>
+  <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/home.css">
 </head>
 
 <body>
 
-  <!-- Persistent Navigation -->
   <header class="topbar">
     <nav class="nav">
-      <a href="#home" class="logo" id="homeLogo">Tool<span>Nest.</span></a>
+      <a href="./index.html" class="logo">Tool<span>Nest.</span></a>
 
       <div class="nav-right">
-        <button class="nav-link" id="toolsNav">Explore Tools</button>
-        <button class="nav-link" id="aboutNav">About</button>
+        <a href="./index.html#toolsSection" class="nav-link">Explore Tools</a>
+        <a href="./about.html" class="nav-link">About</a>
         <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
       </div>
     </nav>
   </header>
 
-  <!-- Homepage -->
-  <div id="homeView">
-
-    <section class="hero" id="hero">
+<section class="hero" id="hero">
       <div class="hero-inner">
         <div class="tag">✦ YOUR EVERYDAY DIGITAL TOOLKIT</div>
         <h1>Smart tools.<br><span>Less effort.</span></h1>
@@ -118,7 +49,7 @@
       </div>
     </section>
 
-    <main class="container main">
+<main class="container main">
 
       <section id="toolsSection">
         <div class="section-heading">
@@ -126,7 +57,7 @@
             <h2>Explore tools</h2>
             <p>Find the right tool for your everyday needs.</p>
           </div>
-          <span class="count" id="count">7 tools</span>
+          <span class="count" id="count">8 tools</span>
         </div>
 
         <div class="categories" id="categories">
@@ -135,31 +66,143 @@
           <button class="category" data-category="Student">Student</button>
           <button class="category" data-category="Finance">Finance</button>
           <button class="category" data-category="Text">Text tools</button>
-          <button class="category" data-category="Date">Date & time</button>
+          <button class="category" data-category="Date">Date &amp; time</button>
+          <button class="category" data-category="PDF">PDF tools</button>
         </div>
 
-        <div class="tool-grid" id="toolGrid"></div>
+        <div class="tool-grid" id="toolGrid">
+          <a class="tool-card"
+            href="tools/age/"
+            data-name="age calculator"
+            data-category="Date"
+            aria-label="Open Age Calculator">
 
-        <div class="empty" id="empty">
-          No matching tools found. Try another search.
-        </div>
-
-        <!-- PDF Toolkit Featured Card -->
-        <section class="pdf-feature">
-          <a href="pdf-toolkit.html" class="pdf-feature-link">
-            <div class="pdf-feature-content">
-              <div class="pdf-feature-icon">📄</div>
-
-              <div>
-                <h3>PDF Toolkit</h3>
-                <p>Merge PDFs and explore useful PDF utilities in one place.</p>
-                <span class="pdf-feature-label">FREE PDF TOOLS</span>
-              </div>
+            <div class="tool-top">
+              <div class="tool-icon">🎂</div>
+              <span class="arrow">↗</span>
             </div>
 
-            <span class="pdf-feature-arrow">→</span>
+            <h3>Age Calculator</h3>
+            <p>Discover your exact age from your date of birth.</p>
+            <span class="tool-label">DATE &amp; TIME</span>
           </a>
-        </section>
+
+          <a class="tool-card"
+            href="tools/gst/"
+            data-name="gst calculator"
+            data-category="Finance"
+            aria-label="Open GST Calculator">
+
+            <div class="tool-top">
+              <div class="tool-icon">🧾</div>
+              <span class="arrow">↗</span>
+            </div>
+
+            <h3>GST Calculator</h3>
+            <p>Calculate GST and final prices instantly.</p>
+            <span class="tool-label">FINANCE</span>
+          </a>
+
+          <a class="tool-card"
+            href="tools/percentage/"
+            data-name="percentage calculator"
+            data-category="Student"
+            aria-label="Open Percentage Calculator">
+
+            <div class="tool-top">
+              <div class="tool-icon">📊</div>
+              <span class="arrow">↗</span>
+            </div>
+
+            <h3>Percentage Calculator</h3>
+            <p>Find your percentage from obtained and total marks.</p>
+            <span class="tool-label">STUDENT</span>
+          </a>
+
+          <a class="tool-card"
+            href="tools/words/"
+            data-name="word counter"
+            data-category="Text"
+            aria-label="Open Word Counter">
+
+            <div class="tool-top">
+              <div class="tool-icon">✍️</div>
+              <span class="arrow">↗</span>
+            </div>
+
+            <h3>Word Counter</h3>
+            <p>Analyse your text with live statistics.</p>
+            <span class="tool-label">TEXT TOOLS</span>
+          </a>
+
+          <a class="tool-card"
+            href="tools/date/"
+            data-name="date calculator"
+            data-category="Date"
+            aria-label="Open Date Calculator">
+
+            <div class="tool-top">
+              <div class="tool-icon">📅</div>
+              <span class="arrow">↗</span>
+            </div>
+
+            <h3>Date Calculator</h3>
+            <p>Calculate the difference between any two dates.</p>
+            <span class="tool-label">DATE &amp; TIME</span>
+          </a>
+
+          <a class="tool-card"
+            href="tools/bmi/"
+            data-name="bmi calculator"
+            data-category="Calculators"
+            aria-label="Open BMI Calculator">
+
+            <div class="tool-top">
+              <div class="tool-icon">⚖️</div>
+              <span class="arrow">↗</span>
+            </div>
+
+            <h3>BMI Calculator</h3>
+            <p>Check your BMI using your body measurements.</p>
+            <span class="tool-label">CALCULATOR</span>
+          </a>
+
+          <a class="tool-card"
+            href="tools/text/"
+            data-name="text case converter"
+            data-category="Text"
+            aria-label="Open Text Case Converter">
+
+            <div class="tool-top">
+              <div class="tool-icon">🔠</div>
+              <span class="arrow">↗</span>
+            </div>
+
+            <h3>Text Case Converter</h3>
+            <p>Convert your text into uppercase or lowercase.</p>
+            <span class="tool-label">TEXT TOOLS</span>
+          </a>
+
+          <a class="tool-card"
+            href="tools/pdf/"
+            data-name="pdf toolkit"
+            data-category="PDF"
+            aria-label="Open PDF Toolkit">
+
+            <div class="tool-top">
+              <div class="tool-icon">📄</div>
+              <span class="arrow">↗</span>
+            </div>
+
+            <h3>PDF Toolkit</h3>
+            <p>Merge PDFs and explore useful PDF utilities in one place.</p>
+            <span class="tool-label">PDF TOOLS</span>
+          </a>
+        </div>
+
+        <div class="empty" id="empty" hidden>
+          No matching tools found. Try another search.
+        </div>
 
       </section>
 
@@ -189,96 +232,21 @@
       </section>
 
     </main>
-  </div>
 
-  <!-- Individual Tool Workspace -->
-  <main class="container workspace" id="workspace" hidden>
 
-    <button class="back-btn" id="backBtn">
-      ← Back to all tools
-    </button>
-
-    <div class="workspace-heading">
-      <div class="eyebrow" id="toolCategory">TOOLNEST / TOOL</div>
-      <h1 id="workspaceTitle">Tool title</h1>
-      <p id="workspaceDescription">Tool description</p>
-    </div>
-
-    <div class="workspace-layout">
-
-      <div class="workspace-left">
-
-        <section class="panel">
-          <div class="panel-heading">
-            <div class="tool-icon" id="workspaceIcon">✦</div>
-            <div>
-              <h3>Enter your details</h3>
-              <p>Fill in the information below.</p>
-            </div>
-          </div>
-
-          <div id="toolFields"></div>
-
-          <p class="hint">
-            Your inputs are processed locally in your browser.
-          </p>
-        </section>
-
-        <section class="quick-card">
-          <h4>✦ How it works</h4>
-          <p id="howItWorks"></p>
-        </section>
-
-      </div>
-
-      <div class="workspace-right">
-
-        <section class="panel">
-          <div class="panel-heading">
-            <div class="tool-icon">✨</div>
-            <div>
-              <h3>Your result</h3>
-              <p>Calculated just for you.</p>
-            </div>
-          </div>
-
-          <div id="resultContent" class="result-placeholder">
-            <div>
-              <span>✧</span>
-              Your result will appear here.
-              <br>Enter your details to get started.
-            </div>
-          </div>
-
-          <button class="btn btn-outline hidden" id="copyResult">
-            ▣ Copy result
-          </button>
-        </section>
-
-        <section class="quick-card">
-          <h4>🔒 Your privacy matters</h4>
-          <p>Your entries stay in your browser. This version does not send calculator inputs to a server.</p>
-        </section>
-
-      </div>
-
-    </div>
-  </main>
-
-  <!-- Footer -->
   <footer id="footer">
     <div class="logo">Tool<span>Nest.</span></div>
     <p>Useful tools. A simpler digital life.</p>
 
     <div class="footer-links">
-      <a href="#about" id="footerAbout">About</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="contact.html">Contact</a>
+      <a href="./about.html">About</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./contact.html">Contact</a>
     </div>
 
     <p>© 2026 ToolNest. All rights reserved.</p>
   </footer>
 
-  <script src="app.js"></script>
+  <script type="module" src="./js/pages/home.js"></script>
 </body>
 </html>

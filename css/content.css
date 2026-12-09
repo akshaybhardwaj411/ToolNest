@@ -1,0 +1,60 @@
+/* Shared by About, Contact and Privacy pages */
+
+.doc-page {
+  max-width:850px;
+  margin:55px auto;
+  padding:0 22px 70px;
+}
+
+.doc-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:32px;
+  margin-top:25px;
+}
+
+.doc-page h1 {font:700 38px 'Space Grotesk',sans-serif;margin-bottom:12px}
+.doc-page h2 {font:700 20px 'Space Grotesk',sans-serif;margin:25px 0 10px}
+
+.doc-page p,
+.doc-page li {
+  color:var(--muted);
+  line-height:1.8;
+  font-size:14px;
+}
+
+.doc-page ul {padding-left:22px}
+
+.doc-tag {
+  color:var(--primary);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.doc-note {
+  background:var(--bg);
+  border:1px solid var(--border);
+  padding:16px;
+  border-radius:12px;
+  margin-top:20px;
+}
+
+.doc-date {font-size:12px!important;margin-top:12px}
+
+.doc-btn {
+  display:inline-block;
+  background:var(--primary);
+  color:white;
+  padding:12px 19px;
+  border-radius:10px;
+  margin-top:24px;
+  font-size:13px;
+  font-weight:700;
+}
+
+@media(max-width:520px) {
+  .doc-card {padding:21px}
+  .doc-page h1 {font-size:30px}
+}

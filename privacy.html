@@ -1,38 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f7fc">
-<title>Privacy Policy - ToolNest</title>
-<link rel="stylesheet" href="style.css">
-<style>
-.policy-page{max-width:850px;margin:55px auto;padding:0 22px 70px}
-.policy-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;margin-top:25px}
-.policy-page h1{font:700 38px 'Space Grotesk',sans-serif;margin-bottom:12px}
-.policy-page h2{font:700 20px 'Space Grotesk',sans-serif;margin:25px 0 10px}
-.policy-page p,.policy-page li{color:var(--muted);line-height:1.8;font-size:14px}
-.policy-page ul{padding-left:22px}
-.policy-tag{color:var(--primary);font-size:12px;font-weight:800;letter-spacing:1px}
-.policy-date{font-size:12px!important;margin-top:12px}
-@media(max-width:520px){.policy-card{padding:21px}.policy-page h1{font-size:30px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7fc">
+  <meta name="description" content="How ToolNest handles information when you use our free online tools.">
+  <title>Privacy Policy - ToolNest</title>
+  <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/content.css">
 </head>
-<body>
-<header class="topbar">
-<nav class="nav">
-<a href="index.html" class="logo">Tool<span>Nest.</span></a>
-<a href="index.html" class="nav-link">← Back to tools</a>
-</nav>
-</header>
 
-<main class="policy-page">
-<div class="policy-tag">YOUR PRIVACY MATTERS</div>
+<body>
+
+  <header class="topbar">
+    <nav class="nav">
+      <a href="./index.html" class="logo">Tool<span>Nest.</span></a>
+
+      <div class="nav-right">
+        <a href="./index.html#toolsSection" class="nav-link">Explore Tools</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
+      </div>
+    </nav>
+  </header>
+
+<main class="doc-page">
+<div class="doc-tag">YOUR PRIVACY MATTERS</div>
 <h1>Privacy Policy</h1>
 <p>We believe in keeping your experience simple and transparent.</p>
 
-<section class="policy-card">
-<p class="policy-date">Last updated: November 17, 2026</p>
+<section class="doc-card">
+<p class="doc-date">Last updated: November 17, 2026</p>
 
 <h2>1. Introduction</h2>
 <p>Welcome to ToolNest. This Privacy Policy explains how information may be handled when you visit and use our website.</p>
@@ -67,10 +69,20 @@
 </section>
 </main>
 
-<footer>
-<div class="logo">Tool<span>Nest.</span></div>
-<p>Useful tools. A simpler digital life.</p>
-<p>© 2026 ToolNest. All rights reserved.</p>
-</footer>
+
+  <footer id="footer">
+    <div class="logo">Tool<span>Nest.</span></div>
+    <p>Useful tools. A simpler digital life.</p>
+
+    <div class="footer-links">
+      <a href="./about.html">About</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./contact.html">Contact</a>
+    </div>
+
+    <p>© 2026 ToolNest. All rights reserved.</p>
+  </footer>
+
+  <script type="module" src="./js/pages/static.js"></script>
 </body>
 </html>
