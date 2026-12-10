@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f5fa">
+  <meta name="description" content="Create APA 7 and MLA 9 citations for websites and books.">
+  <title>Citation Generator - Free Online Tool | ToolNest</title>
+  <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="../../css/tool.css">
+</head>
+
+<body data-section="college" data-tool="citation">
+
+  <header class="topbar">
+    <nav class="nav" aria-label="Main">
+      <a href="../../index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">ToolNest</span></a>
+
+      <div class="nav-right">
+        <a class="nav-link" href="../../school/"><span class="dot dot-school"></span>School</a>
+        <a class="nav-link" href="../../college/"><span class="dot dot-college"></span>College</a>
+        <a class="nav-link" href="../../professionals/"><span class="dot dot-professional"></span>Professionals</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Switch between light and dark theme">☾</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container workspace">
+
+    <ol class="crumbs">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../college/">College students</a></li>
+      <li>Citation Generator</li>
+    </ol>
+
+    <div class="workspace-heading">
+      <h1>Citation Generator</h1>
+      <p>Create APA 7 and MLA 9 citations for websites and books.</p>
+    </div>
+
+    <div class="workspace-layout">
+
+      <div class="workspace-left">
+        <section class="panel">
+          <div class="panel-heading">
+            <div class="tool-icon" aria-hidden="true">📚</div>
+            <h2>Your details</h2>
+          </div>
+          <div class="panel-body">
+            <div id="toolFields">
+      
+      <label class="field-label" for="ctStyle">Style</label>
+      <select class="field" id="ctStyle">
+        <option value="apa" selected>APA 7</option>
+        <option value="mla">MLA 9</option>
+      </select>
+      
+      <label class="field-label" for="ctType">Source</label>
+      <select class="field" id="ctType">
+        <option value="web" selected>Website or web page</option>
+        <option value="book">Book</option>
+      </select>
+      
+      <label class="field-label" for="ctFirst">Author first name</label>
+      <input class="field" type="text" id="ctFirst" placeholder="e.g. Priya">
+      
+      <label class="field-label" for="ctLast">Author last name</label>
+      <input class="field" type="text" id="ctLast" placeholder="e.g. Sharma">
+      
+      <label class="field-label" for="ctTitle">Title</label>
+      <input class="field" type="text" id="ctTitle" placeholder="e.g. Understanding photosynthesis">
+      
+      <label class="field-label" for="ctPub">Website name or publisher</label>
+      <input class="field" type="text" id="ctPub" placeholder="e.g. Science Daily">
+      
+      <label class="field-label" for="ctYear">Year published</label>
+      <input class="field" type="text" id="ctYear" placeholder="e.g. 2024" inputmode="numeric">
+      
+      <label class="field-label" for="ctUrl">URL (websites)</label>
+      <input class="field" type="text" id="ctUrl" placeholder="https://...">
+      
+      <div class="action-row">
+        <button class="btn btn-primary" id="calculate">Create citation</button>
+        <button class="btn btn-secondary" id="reset">Reset</button>
+      </div>
+    </div>
+            <p class="hint">Everything is worked out in your browser. Nothing is sent anywhere.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="workspace-right">
+        <section class="panel">
+          <div class="panel-heading">
+            <div class="tool-icon" aria-hidden="true">✨</div>
+            <h2>Result</h2>
+          </div>
+
+          <div id="resultContent" class="result-placeholder" aria-live="polite">
+    <div>
+      <span>✧</span>
+      Your result will appear here.
+      <br>Enter your details to get started.
+    </div>
+  </div>
+
+          <button class="btn btn-outline hidden" id="copyResult">Copy result</button>
+        </section>
+
+        <section class="quick-card">
+          <h2>How it works</h2>
+          <p>Fill in what you know. Missing parts are left out. Italics cannot be shown here, so italicise the title of a book or website in your document. Always check the final citation against your university's guide.</p>
+        </section>
+      </div>
+
+    </div>
+
+    <section class="related">
+      <h2>More college tools</h2>
+      <ul class="row-grid">
+        <li><a class="tool-row" href="../../tools/percentage/" data-name="marks percentage calculator" data-text="marks percentage calculator find your percentage from obtained and total marks. study">
+        <span class="tool-ico" aria-hidden="true">📊</span>
+        <span class="tool-text"><strong>Marks Percentage Calculator</strong><span>Find your percentage from obtained and total marks.</span></span>
+      </a></li>
+        <li><a class="tool-row" href="../../tools/exam-countdown/" data-name="exam countdown" data-text="exam countdown days, weeks and study hours left before your exam. study">
+        <span class="tool-ico" aria-hidden="true">⏳</span>
+        <span class="tool-text"><strong>Exam Countdown</strong><span>Days, weeks and study hours left before your exam.</span></span>
+      </a></li>
+        <li><a class="tool-row" href="../../tools/cgpa/" data-name="sgpa and cgpa calculator" data-text="sgpa and cgpa calculator sgpa for a semester, updated cgpa and approximate percentage. study">
+        <span class="tool-ico" aria-hidden="true">🎯</span>
+        <span class="tool-text"><strong>SGPA and CGPA Calculator</strong><span>SGPA for a semester, updated CGPA and approximate percentage.</span></span>
+      </a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="logo"><span class="logo-mark" aria-hidden="true"></span>ToolNest</div>
+        <p>Free tools for school, college and work. They run in your browser and need no signup.</p>
+      </div>
+      <div>
+        <h2>Tools for</h2>
+        <ul>
+          <li><a href="../../school/">School students</a></li>
+          <li><a href="../../college/">College students</a></li>
+          <li><a href="../../professionals/">Working professionals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>ToolNest</h2>
+        <ul>
+          <li><a href="../../about.html">About</a></li>
+          <li><a href="../../privacy.html">Privacy</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">© 2026 ToolNest. All rights reserved.</div>
+  </footer>
+
+  <script type="module" src="../../js/pages/tool.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@ export default {
   name: "GST Calculator",
   icon: "🧾",
   category: "Finance",
-  label: "FINANCE",
+  audience: ["professional"],
   description: "Calculate GST, inclusive and exclusive prices with tax breakdown.",
   short: "Calculate GST and final prices instantly.",
   instructions: "Enter an amount, select GST rate, calculation mode and tax type.",
@@ -35,7 +35,7 @@ export default {
       </select>
 
       <div class="action-row">
-        <button class="btn btn-primary" id="calculate">Calculate GST →</button>
+        <button class="btn btn-primary" id="calculate">Calculate GST</button>
         <button class="btn btn-secondary" id="reset">Reset</button>
       </div>
     `,

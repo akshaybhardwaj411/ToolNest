@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f5fa">
+  <meta name="description" content="Convert a salary between yearly, monthly, weekly, daily and hourly pay.">
+  <title>Salary Converter - Free Online Tool | ToolNest</title>
+  <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="../../css/tool.css">
+</head>
+
+<body data-section="professional" data-tool="salary">
+
+  <header class="topbar">
+    <nav class="nav" aria-label="Main">
+      <a href="../../index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">ToolNest</span></a>
+
+      <div class="nav-right">
+        <a class="nav-link" href="../../school/"><span class="dot dot-school"></span>School</a>
+        <a class="nav-link" href="../../college/"><span class="dot dot-college"></span>College</a>
+        <a class="nav-link" href="../../professionals/"><span class="dot dot-professional"></span>Professionals</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Switch between light and dark theme">☾</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container workspace">
+
+    <ol class="crumbs">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../professionals/">Working professionals</a></li>
+      <li>Salary Converter</li>
+    </ol>
+
+    <div class="workspace-heading">
+      <h1>Salary Converter</h1>
+      <p>Convert a salary between yearly, monthly, weekly, daily and hourly pay.</p>
+    </div>
+
+    <div class="workspace-layout">
+
+      <div class="workspace-left">
+        <section class="panel">
+          <div class="panel-heading">
+            <div class="tool-icon" aria-hidden="true">💰</div>
+            <h2>Your details</h2>
+          </div>
+          <div class="panel-body">
+            <div id="toolFields">
+      
+      <label class="field-label" for="slAmount">Amount (₹)</label>
+      <input class="field" type="number" id="slAmount" placeholder="e.g. 600000" min="0" step="any">
+      
+      <label class="field-label" for="slPeriod">Pay period</label>
+      <select class="field" id="slPeriod">
+        <option value="year" selected>Per year</option>
+        <option value="month">Per month</option>
+        <option value="week">Per week</option>
+        <option value="day">Per day</option>
+        <option value="hour">Per hour</option>
+      </select>
+      
+      <label class="field-label" for="slHours">Working hours per day</label>
+      <input class="field" type="number" id="slHours" placeholder="8" min="1" max="24" step="any" value="8">
+      
+      <label class="field-label" for="slDays">Working days per week</label>
+      <input class="field" type="number" id="slDays" placeholder="5" min="1" max="7" step="any" value="5">
+      
+      <div class="action-row">
+        <button class="btn btn-primary" id="calculate">Convert</button>
+        <button class="btn btn-secondary" id="reset">Reset</button>
+      </div>
+    </div>
+            <p class="hint">Everything is worked out in your browser. Nothing is sent anywhere.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="workspace-right">
+        <section class="panel">
+          <div class="panel-heading">
+            <div class="tool-icon" aria-hidden="true">✨</div>
+            <h2>Result</h2>
+          </div>
+
+          <div id="resultContent" class="result-placeholder" aria-live="polite">
+    <div>
+      <span>✧</span>
+      Your result will appear here.
+      <br>Enter your details to get started.
+    </div>
+  </div>
+
+          <button class="btn btn-outline hidden" id="copyResult">Copy result</button>
+        </section>
+
+        <section class="quick-card">
+          <h2>How it works</h2>
+          <p>Enter the amount, choose what period it covers, and set your usual working hours and days. This converts gross pay and does not calculate tax.</p>
+        </section>
+      </div>
+
+    </div>
+
+    <section class="related">
+      <h2>More professionals tools</h2>
+      <ul class="row-grid">
+        <li><a class="tool-row" href="../../tools/gst/" data-name="gst calculator" data-text="gst calculator calculate gst and final prices instantly. finance">
+        <span class="tool-ico" aria-hidden="true">🧾</span>
+        <span class="tool-text"><strong>GST Calculator</strong><span>Calculate GST and final prices instantly.</span></span>
+      </a></li>
+        <li><a class="tool-row" href="../../tools/emi/" data-name="emi calculator" data-text="emi calculator monthly emi, total interest and total payment for any loan. finance">
+        <span class="tool-ico" aria-hidden="true">🏦</span>
+        <span class="tool-text"><strong>EMI Calculator</strong><span>Monthly EMI, total interest and total payment for any loan.</span></span>
+      </a></li>
+        <li><a class="tool-row" href="../../tools/sip/" data-name="sip calculator" data-text="sip calculator what a monthly investment could grow to over time. finance">
+        <span class="tool-ico" aria-hidden="true">🌱</span>
+        <span class="tool-text"><strong>SIP Calculator</strong><span>What a monthly investment could grow to over time.</span></span>
+      </a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="logo"><span class="logo-mark" aria-hidden="true"></span>ToolNest</div>
+        <p>Free tools for school, college and work. They run in your browser and need no signup.</p>
+      </div>
+      <div>
+        <h2>Tools for</h2>
+        <ul>
+          <li><a href="../../school/">School students</a></li>
+          <li><a href="../../college/">College students</a></li>
+          <li><a href="../../professionals/">Working professionals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>ToolNest</h2>
+        <ul>
+          <li><a href="../../about.html">About</a></li>
+          <li><a href="../../privacy.html">Privacy</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">© 2026 ToolNest. All rights reserved.</div>
+  </footer>
+
+  <script type="module" src="../../js/pages/tool.js"></script>
+</body>
+</html>

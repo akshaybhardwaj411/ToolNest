@@ -3,55 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f7fc">
+  <meta name="theme-color" content="#f2f5fa">
   <meta name="description" content="Calculate your marks percentage with a clear breakdown.">
-  <title>Percentage Calculator - ToolNest</title>
+  <title>Marks Percentage Calculator - Free Online Tool | ToolNest</title>
   <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Young+Serif&display=swap">
   <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/home.css">
   <link rel="stylesheet" href="../../css/tool.css">
 </head>
 
-<body data-tool="percentage">
+<body data-section="school" data-tool="percentage">
 
   <header class="topbar">
-    <nav class="nav">
-      <a href="../../index.html" class="logo">Tool<span>Nest.</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">ToolNest</span></a>
 
       <div class="nav-right">
-        <a href="../../index.html#toolsSection" class="nav-link">Explore Tools</a>
-        <a href="../../about.html" class="nav-link">About</a>
-        <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
+        <a class="nav-link" href="../../school/"><span class="dot dot-school"></span>School</a>
+        <a class="nav-link" href="../../college/"><span class="dot dot-college"></span>College</a>
+        <a class="nav-link" href="../../professionals/"><span class="dot dot-professional"></span>Professionals</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Switch between light and dark theme">☾</button>
       </div>
     </nav>
   </header>
 
   <main class="container workspace">
 
-    <a class="back-btn" href="../../index.html">← Back to all tools</a>
+    <ol class="crumbs">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../school/">School students</a></li>
+      <li>Marks Percentage Calculator</li>
+    </ol>
 
     <div class="workspace-heading">
-      <div class="eyebrow">TOOLNEST / STUDENT</div>
-      <h1>Percentage Calculator</h1>
+      <h1>Marks Percentage Calculator</h1>
       <p>Calculate your marks percentage with a clear breakdown.</p>
+      <div class="also-in">Also useful for<a href="../../college/"><span class="dot dot-college"></span>college students</a></div>
     </div>
 
     <div class="workspace-layout">
 
       <div class="workspace-left">
-
         <section class="panel">
           <div class="panel-heading">
-            <div class="tool-icon">📊</div>
-            <div>
-              <h3>Enter your details</h3>
-              <p>Fill in the information below.</p>
-            </div>
+            <div class="tool-icon" aria-hidden="true">📊</div>
+            <h2>Your details</h2>
           </div>
-
-          <div id="toolFields">
+          <div class="panel-body">
+            <div id="toolFields">
       <label class="field-label" for="obtained">Obtained marks</label>
       <input class="field" type="number" id="obtained" placeholder="e.g. 450" min="0">
 
@@ -59,35 +61,23 @@
       <input class="field" type="number" id="total" placeholder="e.g. 500" min="1">
 
       <div class="action-row">
-        <button class="btn btn-primary" id="calculate">Calculate percentage →</button>
+        <button class="btn btn-primary" id="calculate">Calculate percentage</button>
         <button class="btn btn-secondary" id="reset">Reset</button>
       </div>
     </div>
-
-          <p class="hint">
-            Your inputs are processed locally in your browser.
-          </p>
+            <p class="hint">Everything is worked out in your browser. Nothing is sent anywhere.</p>
+          </div>
         </section>
-
-        <section class="quick-card">
-          <h4>✦ How it works</h4>
-          <p>Enter your obtained marks and total marks. Your percentage is calculated instantly.</p>
-        </section>
-
       </div>
 
       <div class="workspace-right">
-
         <section class="panel">
           <div class="panel-heading">
-            <div class="tool-icon">✨</div>
-            <div>
-              <h3>Your result</h3>
-              <p>Calculated just for you.</p>
-            </div>
+            <div class="tool-icon" aria-hidden="true">✨</div>
+            <h2>Result</h2>
           </div>
 
-          <div id="resultContent" class="result-placeholder">
+          <div id="resultContent" class="result-placeholder" aria-live="polite">
     <div>
       <span>✧</span>
       Your result will appear here.
@@ -95,32 +85,60 @@
     </div>
   </div>
 
-          <button class="btn btn-outline hidden" id="copyResult">
-            ▣ Copy result
-          </button>
+          <button class="btn btn-outline hidden" id="copyResult">Copy result</button>
         </section>
 
         <section class="quick-card">
-          <h4>🔒 Your privacy matters</h4>
-          <p>Your entries stay in your browser. This version does not send calculator inputs to a server.</p>
+          <h2>How it works</h2>
+          <p>Enter your obtained marks and total marks. Your percentage is calculated instantly.</p>
         </section>
-
       </div>
 
     </div>
+
+    <section class="related">
+      <h2>More school tools</h2>
+      <ul class="row-grid">
+        <li><a class="tool-row" href="../../tools/exam-countdown/" data-name="exam countdown" data-text="exam countdown days, weeks and study hours left before your exam. study">
+        <span class="tool-ico" aria-hidden="true">⏳</span>
+        <span class="tool-text"><strong>Exam Countdown</strong><span>Days, weeks and study hours left before your exam.</span></span>
+      </a></li>
+        <li><a class="tool-row" href="../../tools/target-marks/" data-name="marks needed calculator" data-text="marks needed calculator marks needed in the final exam to hit your target. study">
+        <span class="tool-ico" aria-hidden="true">🏁</span>
+        <span class="tool-text"><strong>Marks Needed Calculator</strong><span>Marks needed in the final exam to hit your target.</span></span>
+      </a></li>
+        <li><a class="tool-row" href="../../tools/scientific/" data-name="scientific calculator" data-text="scientific calculator trigonometry, logs, powers and brackets in one calculator. math">
+        <span class="tool-ico" aria-hidden="true">🧮</span>
+        <span class="tool-text"><strong>Scientific Calculator</strong><span>Trigonometry, logs, powers and brackets in one calculator.</span></span>
+      </a></li>
+      </ul>
+    </section>
   </main>
 
-  <footer id="footer">
-    <div class="logo">Tool<span>Nest.</span></div>
-    <p>Useful tools. A simpler digital life.</p>
-
-    <div class="footer-links">
-      <a href="../../about.html">About</a>
-      <a href="../../privacy.html">Privacy</a>
-      <a href="../../contact.html">Contact</a>
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="logo"><span class="logo-mark" aria-hidden="true"></span>ToolNest</div>
+        <p>Free tools for school, college and work. They run in your browser and need no signup.</p>
+      </div>
+      <div>
+        <h2>Tools for</h2>
+        <ul>
+          <li><a href="../../school/">School students</a></li>
+          <li><a href="../../college/">College students</a></li>
+          <li><a href="../../professionals/">Working professionals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>ToolNest</h2>
+        <ul>
+          <li><a href="../../about.html">About</a></li>
+          <li><a href="../../privacy.html">Privacy</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </div>
     </div>
-
-    <p>© 2026 ToolNest. All rights reserved.</p>
+    <div class="footer-base">© 2026 ToolNest. All rights reserved.</div>
   </footer>
 
   <script type="module" src="../../js/pages/tool.js"></script>

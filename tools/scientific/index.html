@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f5fa">
+  <meta name="description" content="A full scientific calculator with trigonometry, logarithms, powers and brackets.">
+  <title>Scientific Calculator - Free Online Tool | ToolNest</title>
+  <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="../../css/tool.css">
+</head>
+
+<body data-section="school" data-tool="scientific">
+
+  <header class="topbar">
+    <nav class="nav" aria-label="Main">
+      <a href="../../index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">ToolNest</span></a>
+
+      <div class="nav-right">
+        <a class="nav-link" href="../../school/"><span class="dot dot-school"></span>School</a>
+        <a class="nav-link" href="../../college/"><span class="dot dot-college"></span>College</a>
+        <a class="nav-link" href="../../professionals/"><span class="dot dot-professional"></span>Professionals</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Switch between light and dark theme">☾</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container workspace">
+
+    <ol class="crumbs">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../school/">School students</a></li>
+      <li>Scientific Calculator</li>
+    </ol>
+
+    <div class="workspace-heading">
+      <h1>Scientific Calculator</h1>
+      <p>A full scientific calculator with trigonometry, logarithms, powers and brackets.</p>
+      <div class="also-in">Also useful for<a href="../../college/"><span class="dot dot-college"></span>college students</a></div>
+    </div>
+
+    <div class="workspace-layout">
+
+      <div class="workspace-left">
+        <section class="panel">
+          <div class="panel-heading">
+            <div class="tool-icon" aria-hidden="true">🧮</div>
+            <h2>Your details</h2>
+          </div>
+          <div class="panel-body">
+            <div id="toolFields">
+      
+      <label class="field-label" for="sciExpr">Expression</label>
+      <input class="field" type="text" id="sciExpr" placeholder="e.g. 2*(3+4)^2 / sin(30)" autocomplete="off" spellcheck="false" inputmode="text">
+      
+      <label class="field-label" for="sciMode">Angle unit</label>
+      <select class="field" id="sciMode">
+        <option value="deg" selected>Degrees</option>
+        <option value="rad">Radians</option>
+      </select>
+      <div class="keypad" id="keypad">
+        <button type="button" class="key" data-key="sin(">sin</button><button type="button" class="key" data-key="cos(">cos</button><button type="button" class="key" data-key="tan(">tan</button><button type="button" class="key" data-key="log(">log</button><button type="button" class="key" data-key="ln(">ln</button><button type="button" class="key" data-key="(">(</button><button type="button" class="key" data-key=")">)</button><button type="button" class="key" data-key="^">xʸ</button><button type="button" class="key" data-key="sqrt(">√</button><button type="button" class="key" data-key="!">n!</button><button type="button" class="key" data-key="7">7</button><button type="button" class="key" data-key="8">8</button><button type="button" class="key" data-key="9">9</button><button type="button" class="key" data-key="/">÷</button><button type="button" class="key" data-key="pi">π</button><button type="button" class="key" data-key="4">4</button><button type="button" class="key" data-key="5">5</button><button type="button" class="key" data-key="6">6</button><button type="button" class="key" data-key="*">×</button><button type="button" class="key" data-key="e">e</button><button type="button" class="key" data-key="1">1</button><button type="button" class="key" data-key="2">2</button><button type="button" class="key" data-key="3">3</button><button type="button" class="key" data-key="-">−</button><button type="button" class="key" data-key="%">%</button><button type="button" class="key" data-key="0">0</button><button type="button" class="key" data-key=".">.</button><button type="button" class="key" data-key="DEL">⌫</button><button type="button" class="key" data-key="+">+</button><button type="button" class="key key-eq" data-key="=">=</button>
+      </div>
+      
+      <div class="action-row">
+        <button class="btn btn-primary" id="calculate">Calculate</button>
+        <button class="btn btn-secondary" id="reset">Clear</button>
+      </div>
+    </div>
+            <p class="hint">Everything is worked out in your browser. Nothing is sent anywhere.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="workspace-right">
+        <section class="panel">
+          <div class="panel-heading">
+            <div class="tool-icon" aria-hidden="true">✨</div>
+            <h2>Result</h2>
+          </div>
+
+          <div id="resultContent" class="result-placeholder" aria-live="polite">
+    <div>
+      <span>✧</span>
+      Your result will appear here.
+      <br>Enter your details to get started.
+    </div>
+  </div>
+
+          <button class="btn btn-outline hidden" id="copyResult">Copy result</button>
+        </section>
+
+        <section class="quick-card">
+          <h2>How it works</h2>
+          <p>Type an expression or use the keys, then press = or Enter. Switch between degrees and radians for trigonometry. Brackets and operator order are handled for you.</p>
+        </section>
+      </div>
+
+    </div>
+
+    <section class="related">
+      <h2>More school tools</h2>
+      <ul class="row-grid">
+        <li><a class="tool-row" href="../../tools/unit-converter/" data-name="unit converter" data-text="unit converter length, mass, temperature, area, volume, speed, time and data. math">
+        <span class="tool-ico" aria-hidden="true">📏</span>
+        <span class="tool-text"><strong>Unit Converter</strong><span>Length, mass, temperature, area, volume, speed, time and data.</span></span>
+      </a></li>
+        <li><a class="tool-row" href="../../tools/lcm-hcf/" data-name="lcm and hcf calculator" data-text="lcm and hcf calculator lcm and hcf of two or more numbers. math">
+        <span class="tool-ico" aria-hidden="true">🔢</span>
+        <span class="tool-text"><strong>LCM and HCF Calculator</strong><span>LCM and HCF of two or more numbers.</span></span>
+      </a></li>
+        <li><a class="tool-row" href="../../tools/quadratic/" data-name="quadratic equation solver" data-text="quadratic equation solver roots, discriminant and vertex of ax² + bx + c = 0. math">
+        <span class="tool-ico" aria-hidden="true">📐</span>
+        <span class="tool-text"><strong>Quadratic Equation Solver</strong><span>Roots, discriminant and vertex of ax² + bx + c = 0.</span></span>
+      </a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="logo"><span class="logo-mark" aria-hidden="true"></span>ToolNest</div>
+        <p>Free tools for school, college and work. They run in your browser and need no signup.</p>
+      </div>
+      <div>
+        <h2>Tools for</h2>
+        <ul>
+          <li><a href="../../school/">School students</a></li>
+          <li><a href="../../college/">College students</a></li>
+          <li><a href="../../professionals/">Working professionals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>ToolNest</h2>
+        <ul>
+          <li><a href="../../about.html">About</a></li>
+          <li><a href="../../privacy.html">Privacy</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">© 2026 ToolNest. All rights reserved.</div>
+  </footer>
+
+  <script type="module" src="../../js/pages/tool.js"></script>
+</body>
+</html>

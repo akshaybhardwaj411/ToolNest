@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f5fa">
+  <meta name="description" content="Convert a meeting time to several time zones at once, including daylight saving.">
+  <title>Time Zone Converter - Free Online Tool | ToolNest</title>
+  <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="../../css/tool.css">
+</head>
+
+<body data-section="professional" data-tool="timezone">
+
+  <header class="topbar">
+    <nav class="nav" aria-label="Main">
+      <a href="../../index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">ToolNest</span></a>
+
+      <div class="nav-right">
+        <a class="nav-link" href="../../school/"><span class="dot dot-school"></span>School</a>
+        <a class="nav-link" href="../../college/"><span class="dot dot-college"></span>College</a>
+        <a class="nav-link" href="../../professionals/"><span class="dot dot-professional"></span>Professionals</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Switch between light and dark theme">☾</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container workspace">
+
+    <ol class="crumbs">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../professionals/">Working professionals</a></li>
+      <li>Time Zone Converter</li>
+    </ol>
+
+    <div class="workspace-heading">
+      <h1>Time Zone Converter</h1>
+      <p>Convert a meeting time to several time zones at once, including daylight saving.</p>
+    </div>
+
+    <div class="workspace-layout">
+
+      <div class="workspace-left">
+        <section class="panel">
+          <div class="panel-heading">
+            <div class="tool-icon" aria-hidden="true">🌍</div>
+            <h2>Your details</h2>
+          </div>
+          <div class="panel-body">
+            <div id="toolFields">
+      <label class="field-label" for="tzWhen">Date and time</label>
+      <input class="field" type="datetime-local" id="tzWhen">
+      
+      <label class="field-label" for="tzFrom">In this time zone</label>
+      <select class="field" id="tzFrom">
+        <option value="Asia/Kolkata" selected>India (IST)</option>
+        <option value="UTC">UTC</option>
+        <option value="Europe/London">London</option>
+        <option value="Europe/Berlin">Berlin, Paris</option>
+        <option value="Asia/Dubai">Dubai</option>
+        <option value="Asia/Singapore">Singapore</option>
+        <option value="Asia/Tokyo">Tokyo</option>
+        <option value="Australia/Sydney">Sydney</option>
+        <option value="America/New_York">New York</option>
+        <option value="America/Chicago">Chicago</option>
+        <option value="America/Los_Angeles">Los Angeles</option>
+      </select>
+      
+      <div class="action-row">
+        <button class="btn btn-primary" id="calculate">Convert</button>
+        <button class="btn btn-secondary" id="reset">Reset</button>
+      </div>
+    </div>
+            <p class="hint">Everything is worked out in your browser. Nothing is sent anywhere.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="workspace-right">
+        <section class="panel">
+          <div class="panel-heading">
+            <div class="tool-icon" aria-hidden="true">✨</div>
+            <h2>Result</h2>
+          </div>
+
+          <div id="resultContent" class="result-placeholder" aria-live="polite">
+    <div>
+      <span>✧</span>
+      Your result will appear here.
+      <br>Enter your details to get started.
+    </div>
+  </div>
+
+          <button class="btn btn-outline hidden" id="copyResult">Copy result</button>
+        </section>
+
+        <section class="quick-card">
+          <h2>How it works</h2>
+          <p>Enter the date and time and the zone it is in. You get the same moment in major business time zones, with daylight saving handled for you.</p>
+        </section>
+      </div>
+
+    </div>
+
+    <section class="related">
+      <h2>More professionals tools</h2>
+      <ul class="row-grid">
+        <li><a class="tool-row" href="../../tools/date/" data-name="date calculator" data-text="date calculator calculate the difference between any two dates. date &amp; time">
+        <span class="tool-ico" aria-hidden="true">📅</span>
+        <span class="tool-text"><strong>Date Calculator</strong><span>Calculate the difference between any two dates.</span></span>
+      </a></li>
+        <li><a class="tool-row" href="../../tools/business-days/" data-name="working days calculator" data-text="working days calculator working days between dates, or a date n working days away. date &amp; time">
+        <span class="tool-ico" aria-hidden="true">🗂️</span>
+        <span class="tool-text"><strong>Working Days Calculator</strong><span>Working days between dates, or a date N working days away.</span></span>
+      </a></li>
+        <li><a class="tool-row" href="../../tools/percent-change/" data-name="percentage calculator" data-text="percentage calculator percent of a number, ratio and percentage change. math">
+        <span class="tool-ico" aria-hidden="true">％</span>
+        <span class="tool-text"><strong>Percentage Calculator</strong><span>Percent of a number, ratio and percentage change.</span></span>
+      </a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="logo"><span class="logo-mark" aria-hidden="true"></span>ToolNest</div>
+        <p>Free tools for school, college and work. They run in your browser and need no signup.</p>
+      </div>
+      <div>
+        <h2>Tools for</h2>
+        <ul>
+          <li><a href="../../school/">School students</a></li>
+          <li><a href="../../college/">College students</a></li>
+          <li><a href="../../professionals/">Working professionals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>ToolNest</h2>
+        <ul>
+          <li><a href="../../about.html">About</a></li>
+          <li><a href="../../privacy.html">Privacy</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">© 2026 ToolNest. All rights reserved.</div>
+  </footer>
+
+  <script type="module" src="../../js/pages/tool.js"></script>
+</body>
+</html>

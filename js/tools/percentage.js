@@ -3,10 +3,10 @@ import { fail } from "../core/result.js";
 
 export default {
   id: "percentage",
-  name: "Percentage Calculator",
+  name: "Marks Percentage Calculator",
   icon: "📊",
-  category: "Student",
-  label: "STUDENT",
+  category: "Study",
+  audience: ["school", "college"],
   description: "Calculate your marks percentage with a clear breakdown.",
   short: "Find your percentage from obtained and total marks.",
   instructions: "Enter your obtained marks and total marks. Your percentage is calculated instantly.",
@@ -18,7 +18,7 @@ export default {
       <input class="field" type="number" id="total" placeholder="e.g. 500" min="1">
 
       <div class="action-row">
-        <button class="btn btn-primary" id="calculate">Calculate percentage →</button>
+        <button class="btn btn-primary" id="calculate">Calculate percentage</button>
         <button class="btn btn-secondary" id="reset">Reset</button>
       </div>
     `,

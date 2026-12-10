@@ -5,8 +5,8 @@ export default {
   id: "bmi",
   name: "BMI Calculator",
   icon: "⚖️",
-  category: "Calculators",
-  label: "CALCULATOR",
+  category: "Health",
+  audience: ["professional", "college"],
   description: "Calculate your body mass index using height and weight.",
   short: "Check your BMI using your body measurements.",
   instructions: "Enter weight in kilograms and height in centimetres. BMI is a general screening measure, not a diagnosis.",
@@ -18,7 +18,7 @@ export default {
       <input class="field" type="number" id="height" placeholder="e.g. 175" step="0.1" min="0">
 
       <div class="action-row">
-        <button class="btn btn-primary" id="calculate">Calculate BMI →</button>
+        <button class="btn btn-primary" id="calculate">Calculate BMI</button>
         <button class="btn btn-secondary" id="reset">Reset</button>
       </div>
     `,

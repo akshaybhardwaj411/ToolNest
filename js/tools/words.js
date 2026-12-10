@@ -4,8 +4,8 @@ export default {
   id: "words",
   name: "Word Counter",
   icon: "✍️",
-  category: "Text",
-  label: "TEXT TOOLS",
+  category: "Text & Code",
+  audience: ["school", "college", "professional"],
   description: "Count words, characters and reading time while you write.",
   short: "Analyse your text with live statistics.",
   instructions: "Type or paste your text. Word count and character count update automatically.",
@@ -39,7 +39,7 @@ export default {
     const reading = words ? Math.max(1, Math.ceil(words / 200)) : 0;
 
     return {
-      label: "LIVE TEXT ANALYSIS",
+      label: "Live analysis",
       main: words + " words",
       sub: `${chars} characters · ${reading} min reading time`,
       copy: `Words: ${words}\nCharacters: ${chars}\nReading time: ${reading} minutes`,

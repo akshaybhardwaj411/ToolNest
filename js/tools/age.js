@@ -5,8 +5,8 @@ export default {
   id: "age",
   name: "Age Calculator",
   icon: "🎂",
-  category: "Date",
-  label: "DATE & TIME",
+  category: "Date & Time",
+  audience: ["school"],
   description: "Calculate your exact age in years, months and days.",
   short: "Discover your exact age from your date of birth.",
   instructions: "Select your date of birth. We calculate your age using today's date.",
@@ -14,7 +14,7 @@ export default {
       <label class="field-label" for="birth">Your date of birth</label>
       <input class="field" type="date" id="birth">
       <div class="action-row">
-        <button class="btn btn-primary" id="calculate">Calculate my age →</button>
+        <button class="btn btn-primary" id="calculate">Calculate age</button>
         <button class="btn btn-secondary" id="reset">Reset</button>
       </div>
     `,

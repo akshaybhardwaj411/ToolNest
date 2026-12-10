@@ -10,8 +10,8 @@ export default {
   id: "pdf",
   name: "PDF Toolkit",
   icon: "📄",
-  category: "PDF",
-  label: "PDF TOOLS",
+  category: "Files",
+  audience: ["college", "professional"],
   description: "Merge PDF files into one document, right in your browser.",
   short: "Merge PDFs and explore useful PDF utilities in one place.",
   instructions: "Select two or more PDF files and merge them into one document. Files are processed locally in your browser. Split, compress and image conversion tools are coming soon.",
@@ -24,7 +24,7 @@ export default {
       <div class="pdf-file-list" id="fileList"></div>
 
       <div class="action-row">
-        <button class="btn btn-primary" id="mergeBtn" disabled>Merge PDF files →</button>
+        <button class="btn btn-primary" id="mergeBtn" disabled>Merge PDF files</button>
         <button class="btn btn-secondary" id="reset">Reset</button>
       </div>
     `,
@@ -56,7 +56,7 @@ export default {
 
       if (selectedFiles.length > 0) {
         result.show({
-          label: "PDF TOOLKIT",
+          label: "PDF toolkit",
           main: selectedFiles.length + " file(s) selected",
           sub: "Select at least two to merge.",
           copy: ""
@@ -125,7 +125,7 @@ export default {
         );
 
         result.show({
-          label: "PDF MERGED",
+          label: "Merged",
           main: "Merged successfully",
           sub: "Total pages: " + mergedPdf.getPageCount(),
           copy: ""
@@ -135,7 +135,7 @@ export default {
         link.className = "btn btn-primary pdf-download";
         link.href = downloadUrl;
         link.download = "ToolNest-Merged.pdf";
-        link.textContent = "Download merged PDF →";
+        link.textContent = "Download merged PDF";
         $("resultContent").appendChild(link);
 
       } catch (error) {
@@ -143,7 +143,7 @@ export default {
         result.show(fail("Unable to merge these files. Check that the PDFs are valid and not password protected."));
       } finally {
         mergeBtn.disabled = selectedFiles.length < 2;
-        mergeBtn.textContent = "Merge PDF files →";
+        mergeBtn.textContent = "Merge PDF files";
       }
     });
 

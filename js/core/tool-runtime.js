@@ -4,7 +4,11 @@ import { createResultPanel } from "./result.js";
 /* Restore every field to its original (HTML default) state */
 function resetFields(root) {
   root.querySelectorAll("input, textarea").forEach(field => {
-    field.value = field.defaultValue;
+    if (field.type === "checkbox" || field.type === "radio") {
+      field.checked = field.defaultChecked;
+    } else {
+      field.value = field.defaultValue;
+    }
   });
 
   root.querySelectorAll("select").forEach(select => {

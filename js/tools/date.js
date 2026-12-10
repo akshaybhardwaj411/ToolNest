@@ -5,8 +5,8 @@ export default {
   id: "date",
   name: "Date Calculator",
   icon: "📅",
-  category: "Date",
-  label: "DATE & TIME",
+  category: "Date & Time",
+  audience: ["school", "professional"],
   description: "Find the exact number of days between two dates.",
   short: "Calculate the difference between any two dates.",
   instructions: "Choose your start date and end date to calculate the difference.",
@@ -18,7 +18,7 @@ export default {
       <input class="field" type="date" id="date2">
 
       <div class="action-row">
-        <button class="btn btn-primary" id="calculate">Calculate difference →</button>
+        <button class="btn btn-primary" id="calculate">Calculate difference</button>
         <button class="btn btn-secondary" id="reset">Reset</button>
       </div>
     `,
