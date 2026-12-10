@@ -16,11 +16,7 @@ const load = p => import(pathToFileURL(join(ROOT, p)).href);
 
 const { PLACEHOLDER_HTML } = await load("js/core/result.js");
 const { sections, getSection } = await load("js/sections.js");
-const { tools, toolsFor, mainSection, categoryOrder } = await load("js/tools/index.js");
-
-const FONTS =
-  "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700" +
-  "&family=JetBrains+Mono:wght@500&family=Young+Serif&display=swap";
+const { tools, toolsFor, mainSection, categoryOrder, popularIds, getTool } = await load("js/tools/index.js");
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;")
   .replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -30,34 +26,36 @@ const toolUrl = (t, root) => `${root}tools/${t.id}/`;
 
 /* ---------- shared layout ---------- */
 
-function layout({ root, title, description, css, body, script, section = null, current = null, toolId = null, extraBody = "" }) {
+function layout({ root, title, description, body, script, section = null, current = null, toolId = null, preload = [], extraBody = "" }) {
   const nav = sections.map(s =>
-    `<a class="nav-link" href="${sectionUrl(s, root)}"${current === s.id ? ' aria-current="page"' : ""}><span class="dot dot-${s.id}"></span>${esc(s.short)}</a>`
+    `<a class="nav-link" href="${sectionUrl(s, root)}"${current === s.id ? ' aria-current="page"' : ""}>${esc(s.short)}</a>`
   ).join("\n        ");
 
   const footSections = sections.map(s =>
     `<li><a href="${sectionUrl(s, root)}">${esc(s.name)}</a></li>`).join("\n          ");
+
+  /* start fetching every module this page needs in parallel, not one after another */
+  const modules = ["pages/" + script, "core/boot", "core/theme", "core/prefetch", ...preload];
+  const preloads = [...new Set(modules)].map(m => `  <link rel="modulepreload" href="${root}js/${m}.js">`).join("\n");
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f2f5fa">
+  <meta name="theme-color" content="#2563eb">
   <meta name="description" content="${esc(description)}">
   <title>${esc(title)}</title>
   <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="${FONTS}">
-${css.map(f => `  <link rel="stylesheet" href="${root}css/${f}.css">`).join("\n")}
+  <link rel="stylesheet" href="${root}css/app.css">
+${preloads}
 </head>
 
 <body${section ? ` data-section="${section}"` : ""}${toolId ? ` data-tool="${toolId}"` : ""}>
 
   <header class="topbar">
     <nav class="nav" aria-label="Main">
-      <a href="${root}index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">ToolNest</span></a>
+      <a href="${root}index.html" class="logo"><span class="logo-mark" aria-hidden="true">T</span><span class="logo-text">ToolNest</span></a>
 
       <div class="nav-right">
         ${nav}
@@ -71,7 +69,7 @@ ${body}
   <footer>
     <div class="footer-inner">
       <div>
-        <div class="logo"><span class="logo-mark" aria-hidden="true"></span>ToolNest</div>
+        <div class="logo"><span class="logo-mark" aria-hidden="true">T</span>ToolNest</div>
         <p>Free tools for school, college and work. They run in your browser and need no signup.</p>
       </div>
       <div>
@@ -107,71 +105,74 @@ async function write(file, html) {
 
 /* ---------- reusable pieces ---------- */
 
-const row = (t, root, { tag = false } = {}) => `<li><a class="tool-row" href="${toolUrl(t, root)}" data-name="${esc(t.name.toLowerCase())}" data-text="${esc((t.name + " " + t.short + " " + t.category).toLowerCase())}">
+const card = (t, root, { tag = false } = {}) => `<li><a class="tool-card" href="${toolUrl(t, root)}" data-tint="${mainSection(t).id}" data-text="${esc((t.name + " " + t.short + " " + t.category).toLowerCase())}">
         <span class="tool-ico" aria-hidden="true">${t.icon}</span>
         <span class="tool-text"><strong>${esc(t.name)}</strong><span>${esc(t.short)}</span></span>${tag ? `
-        <span class="tag-section">${esc(mainSection(t).short)}</span>` : ""}
+        <span class="tag-section" data-tint="${mainSection(t).id}">${esc(mainSection(t).short)}</span>` : ""}
       </a></li>`;
 
 /* ---------- homepage ---------- */
 
 async function buildHome() {
   const root = "./";
+  const popular = popularIds.map(getTool);
 
-  const sheets = sections.map(s => {
+  const audiences = sections.map(s => {
     const list = toolsFor(s.id);
-    return `      <article class="sheet" data-section="${s.id}">
-        <div class="sheet-head paper-${s.paper}">
+    return `        <a class="aud" data-tint="${s.id}" href="${sectionUrl(s, root)}">
+          <span class="aud-ico" aria-hidden="true">${s.icon}</span>
           <h2>${esc(s.name)}</h2>
           <p>${esc(s.description)}</p>
-        </div>
-        <ul class="sheet-body">
-          ${list.slice(0, 6).map(t => row(t, root)).join("\n          ")}
-        </ul>
-        <div class="sheet-foot">
-          <a class="sheet-more" href="${sectionUrl(s, root)}">See all ${list.length} tools for ${esc(s.short.toLowerCase())}</a>
-        </div>
-      </article>`;
-  }).join("\n\n");
+          <ul>
+            ${list.slice(0, 4).map(t => `<li>${t.icon} ${esc(t.name)}</li>`).join("\n            ")}
+          </ul>
+          <span class="aud-cta">Browse ${list.length} tools</span>
+        </a>`;
+  }).join("\n");
 
   const body = `  <main>
     <section class="hero container">
-      <h1>Quick tools for homework, exams and work.</h1>
-      <p>Calculators, converters and study helpers that run right in your browser. Free, with no signup.</p>
+      <h1>Free tools for school, college and work.</h1>
+      <p>Calculators, converters and study helpers that run in your browser. No signup, no waiting.</p>
 
       <div class="search-wrap">
-        <label for="search">Search ${tools.length} tools</label>
-        <input class="search" id="search" type="search" placeholder="Try CGPA, EMI, unit converter" autocomplete="off">
+        <label class="sr-only" for="search">Search ${tools.length} tools</label>
+        <input class="search" id="search" type="search" placeholder="Search ${tools.length} tools, like CGPA, EMI or unit converter" autocomplete="off">
+      </div>
+
+      <div class="quick">
+        Popular:
+        ${popular.slice(0, 5).map(t => `<a href="${toolUrl(t, root)}">${esc(t.name)}</a>`).join("\n        ")}
       </div>
     </section>
 
     <div class="container">
       <section id="searchResults" hidden aria-live="polite">
         <h2>Search results</h2>
-        <ul class="results">
-          ${tools.map(t => row(t, root, { tag: true })).join("\n          ")}
+        <ul class="tool-grid">
+          ${tools.map(t => card(t, root, { tag: true })).join("\n          ")}
         </ul>
         <p class="empty" id="empty" hidden>No tool matches that. Try a shorter word, like "loan" or "marks".</p>
       </section>
 
-      <section class="sheets" id="sheets" aria-label="Tools by audience">
-${sheets}
-      </section>
+      <div id="browse">
+        <section class="audiences" aria-label="Tools by audience">
+${audiences}
+        </section>
 
-      <section class="facts" id="facts">
-        <div>
-          <h2>Free, no signup</h2>
-          <p>Open a tool and use it. There are no accounts and no limits.</p>
-        </div>
-        <div>
-          <h2>Private by design</h2>
-          <p>Calculations and files stay in your browser. Nothing you type is sent to a server.</p>
-        </div>
-        <div>
-          <h2>Built for your phone</h2>
-          <p>Every tool works on a small screen, so it is handy in class, in the library or on the move.</p>
-        </div>
-      </section>
+        <section class="block">
+          <h2>Popular tools</h2>
+          <ul class="tool-grid">
+            ${popular.map(t => card(t, root)).join("\n            ")}
+          </ul>
+        </section>
+
+        <section class="facts">
+          <div class="fact"><h3>Free, no signup</h3><p>Open a tool and use it. No accounts and no limits.</p></div>
+          <div class="fact"><h3>Private by design</h3><p>Calculations and files stay in your browser. Nothing you type is sent to a server.</p></div>
+          <div class="fact"><h3>Built for your phone</h3><p>Every tool works on a small screen, so it is handy in class or on the move.</p></div>
+        </section>
+      </div>
     </div>
   </main>`;
 
@@ -179,9 +180,9 @@ ${sheets}
     root,
     title: "ToolNest - Free Tools for School, College and Work",
     description: "Free online tools for school students, college students and working professionals: calculators, converters, study timers, PDF tools and more.",
-    css: ["base", "home"],
     body,
-    script: "home"
+    script: "home",
+    preload: ["core/dom"]
   }));
 }
 
@@ -194,35 +195,36 @@ async function buildSection(s) {
 
   const groups = cats.map(c => `      <section class="group" data-category="${esc(c)}">
         <h2>${esc(c)}</h2>
-        <ul class="row-grid">
-          ${list.filter(t => t.category === c).map(t => row(t, root)).join("\n          ")}
+        <ul class="tool-grid">
+          ${list.filter(t => t.category === c).map(t => card(t, root)).join("\n          ")}
         </ul>
       </section>`).join("\n\n");
 
   const others = sections.filter(o => o.id !== s.id).map(o =>
-    `<li><a href="${sectionUrl(o, root)}"><span class="dot dot-${o.id}"></span>${esc(o.name)}</a></li>`).join("");
+    `<li><a href="${sectionUrl(o, root)}">${o.icon} ${esc(o.name)}</a></li>`).join("");
 
   const body = `  <main>
-    <section class="section-hero paper-${s.paper}">
-      <div class="container">
-        <ol class="crumbs"><li><a href="${root}index.html">Home</a></li><li>${esc(s.name)}</li></ol>
+    <section class="section-head container">
+      <ol class="crumbs"><li><a href="${root}index.html">Home</a></li><li>${esc(s.name)}</li></ol>
+      <div class="head-row">
+        <span class="aud-ico" data-tint="${s.id}" aria-hidden="true">${s.icon}</span>
         <h1>${esc(s.headline)}</h1>
-        <p><span class="lede">${esc(s.description)} ${list.length} free tools.</span></p>
       </div>
-    </section>
+      <p>${esc(s.description)} ${list.length} free tools.</p>
 
-    <div class="container section-tools">
       <div class="section-bar">
         <div class="search-wrap">
-          <label for="search">Search ${esc(s.short.toLowerCase())} tools</label>
-          <input class="search" id="search" type="search" placeholder="Search by name or topic" autocomplete="off">
+          <label class="sr-only" for="search">Search ${esc(s.short.toLowerCase())} tools</label>
+          <input class="search" id="search" type="search" placeholder="Search ${esc(s.short.toLowerCase())} tools" autocomplete="off">
         </div>
         <div class="chips" id="chips" role="group" aria-label="Filter by type">
           <button type="button" class="chip" data-category="All" aria-pressed="true">All</button>
           ${cats.map(c => `<button type="button" class="chip" data-category="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("\n          ")}
         </div>
       </div>
+    </section>
 
+    <div class="container">
 ${groups}
 
       <p class="empty" id="empty" hidden>No tool matches that. Try a shorter word.</p>
@@ -238,11 +240,11 @@ ${groups}
     root,
     title: `Free Tools for ${s.name} - ToolNest`,
     description: s.seo,
-    css: ["base", "home", "tool"],
     body,
     script: "section",
     section: s.id,
-    current: s.id
+    current: s.id,
+    preload: ["core/dom"]
   }));
 }
 
@@ -269,7 +271,7 @@ async function buildToolPage(t) {
     <div class="workspace-heading">
       <h1>${esc(t.name)}</h1>
       <p>${esc(t.description)}</p>${also.length ? `
-      <div class="also-in">Also useful for${also.map(s => `<a href="${sectionUrl(s, root)}"><span class="dot dot-${s.id}"></span>${esc(s.name.toLowerCase())}</a>`).join("")}</div>` : ""}
+      <div class="also-in">Also useful for${also.map(s => `<a href="${sectionUrl(s, root)}">${esc(s.name.toLowerCase())}</a>`).join("")}</div>` : ""}
     </div>
 
     <div class="workspace-layout">
@@ -309,8 +311,8 @@ async function buildToolPage(t) {
 
     <section class="related">
       <h2>More ${esc(main.short.toLowerCase())} tools</h2>
-      <ul class="row-grid">
-        ${related.map(r => row(r, root)).join("\n        ")}
+      <ul class="tool-grid">
+        ${related.map(r => card(r, root)).join("\n        ")}
       </ul>
     </section>
   </main>`;
@@ -319,13 +321,14 @@ async function buildToolPage(t) {
     root,
     title: `${t.name} - Free Online Tool | ToolNest`,
     description: t.description,
-    css: ["base", "home", "tool"],
     body,
     script: "tool",
     section: main.id,
     toolId: t.id,
-    /* classic scripts (e.g. pdf-lib) must come before the module entry */
-    extraBody: (t.scripts || []).map(src => `  <script src="${src}"></script>\n`).join("")
+    preload: ["core/dom", "core/result", "core/tool-runtime", `tools/${t.id}`,
+      ...((await readFile(join(ROOT, `js/tools/${t.id}.js`), "utf8")).includes("core/ui.js") ? ["core/ui"] : [])],
+    /* classic scripts (e.g. pdf-lib) are deferred so they never block rendering */
+    extraBody: (t.scripts || []).map(src => `  <script src="${src}" defer></script>\n`).join("")
   }));
 }
 
@@ -347,7 +350,6 @@ for (const p of pages) {
     root: "./",
     title: p.title,
     description: p.description,
-    css: ["base", "content"],
     body: await fragment(p.fragment),
     script: "static"
   }));

@@ -15,9 +15,9 @@ import unitConverter from "./unit-converter.js";
 import lcmHcf from "./lcm-hcf.js";
 import quadratic from "./quadratic.js";
 import stats from "./stats.js";
-import multiplication from "./multiplication.js";
+import multiplication from "./multiplication-table.js";
 import primeFactors from "./prime-factors.js";
-import roman from "./roman.js";
+import roman from "./roman-numerals.js";
 import percentChange from "./percent-change.js";
 import age from "./age.js";
 import date from "./date.js";
@@ -51,6 +51,9 @@ export const tools = [
   words, text, pdf, gst, emi, sip, compoundInterest, profitLoss, salary, workHours, businessDays,
   timezone, jsonFormatter, base64, password, baseConverter, bmi
 ];
+
+/* Shown as quick links and "Popular tools" on the homepage */
+export const popularIds = ["cgpa", "emi", "scientific", "unit-converter", "pdf", "password", "timezone", "pomodoro", "attendance"];
 
 export const getTool = id => tools.find(tool => tool.id === id);
 

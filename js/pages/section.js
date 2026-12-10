@@ -1,6 +1,6 @@
 /* Entry for section pages (school, college, professionals):
    search box + category chips. */
-import "../core/theme.js";
+import "../core/boot.js";
 import { $ } from "../core/dom.js";
 
 let category = "All";
@@ -16,7 +16,7 @@ function apply() {
     const inCategory = category === "All" || group.dataset.category === category;
     let shown = 0;
 
-    group.querySelectorAll(".tool-row").forEach(row => {
+    group.querySelectorAll(".tool-card").forEach(row => {
       const show = inCategory && row.dataset.text.includes(q);
       row.parentElement.hidden = !show;
       if (show) shown++;

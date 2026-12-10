@@ -3,27 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f2f5fa">
+  <meta name="theme-color" content="#2563eb">
   <meta name="description" content="Free online tools for school students, college students and working professionals: calculators, converters, study timers, PDF tools and more.">
   <title>ToolNest - Free Tools for School, College and Work</title>
   <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Young+Serif&display=swap">
-  <link rel="stylesheet" href="./css/base.css">
-  <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="./css/app.css">
+  <link rel="modulepreload" href="./js/pages/home.js">
+  <link rel="modulepreload" href="./js/core/boot.js">
+  <link rel="modulepreload" href="./js/core/theme.js">
+  <link rel="modulepreload" href="./js/core/prefetch.js">
+  <link rel="modulepreload" href="./js/core/dom.js">
 </head>
 
 <body>
 
   <header class="topbar">
     <nav class="nav" aria-label="Main">
-      <a href="./index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">ToolNest</span></a>
+      <a href="./index.html" class="logo"><span class="logo-mark" aria-hidden="true">T</span><span class="logo-text">ToolNest</span></a>
 
       <div class="nav-right">
-        <a class="nav-link" href="./school/"><span class="dot dot-school"></span>School</a>
-        <a class="nav-link" href="./college/"><span class="dot dot-college"></span>College</a>
-        <a class="nav-link" href="./professionals/"><span class="dot dot-professional"></span>Professionals</a>
+        <a class="nav-link" href="./school/">School</a>
+        <a class="nav-link" href="./college/">College</a>
+        <a class="nav-link" href="./professionals/">Professionals</a>
         <button class="theme-btn" id="themeBtn" aria-label="Switch between light and dark theme">☾</button>
       </div>
     </nav>
@@ -31,329 +32,302 @@
 
   <main>
     <section class="hero container">
-      <h1>Quick tools for homework, exams and work.</h1>
-      <p>Calculators, converters and study helpers that run right in your browser. Free, with no signup.</p>
+      <h1>Free tools for school, college and work.</h1>
+      <p>Calculators, converters and study helpers that run in your browser. No signup, no waiting.</p>
 
       <div class="search-wrap">
-        <label for="search">Search 35 tools</label>
-        <input class="search" id="search" type="search" placeholder="Try CGPA, EMI, unit converter" autocomplete="off">
+        <label class="sr-only" for="search">Search 35 tools</label>
+        <input class="search" id="search" type="search" placeholder="Search 35 tools, like CGPA, EMI or unit converter" autocomplete="off">
+      </div>
+
+      <div class="quick">
+        Popular:
+        <a href="./tools/cgpa/">SGPA and CGPA Calculator</a>
+        <a href="./tools/emi/">EMI Calculator</a>
+        <a href="./tools/scientific/">Scientific Calculator</a>
+        <a href="./tools/unit-converter/">Unit Converter</a>
+        <a href="./tools/pdf/">PDF Toolkit</a>
       </div>
     </section>
 
     <div class="container">
       <section id="searchResults" hidden aria-live="polite">
         <h2>Search results</h2>
-        <ul class="results">
-          <li><a class="tool-row" href="./tools/percentage/" data-name="marks percentage calculator" data-text="marks percentage calculator find your percentage from obtained and total marks. study">
+        <ul class="tool-grid">
+          <li><a class="tool-card" href="./tools/percentage/" data-tint="school" data-text="marks percentage calculator find your percentage from obtained and total marks. study">
         <span class="tool-ico" aria-hidden="true">📊</span>
         <span class="tool-text"><strong>Marks Percentage Calculator</strong><span>Find your percentage from obtained and total marks.</span></span>
-        <span class="tag-section">School</span>
+        <span class="tag-section" data-tint="school">School</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/scientific/" data-name="scientific calculator" data-text="scientific calculator trigonometry, logs, powers and brackets in one calculator. math">
+          <li><a class="tool-card" href="./tools/scientific/" data-tint="school" data-text="scientific calculator trigonometry, logs, powers and brackets in one calculator. math">
         <span class="tool-ico" aria-hidden="true">🧮</span>
         <span class="tool-text"><strong>Scientific Calculator</strong><span>Trigonometry, logs, powers and brackets in one calculator.</span></span>
-        <span class="tag-section">School</span>
+        <span class="tag-section" data-tint="school">School</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/unit-converter/" data-name="unit converter" data-text="unit converter length, mass, temperature, area, volume, speed, time and data. math">
+          <li><a class="tool-card" href="./tools/unit-converter/" data-tint="school" data-text="unit converter length, mass, temperature, area, volume, speed, time and data. math">
         <span class="tool-ico" aria-hidden="true">📏</span>
         <span class="tool-text"><strong>Unit Converter</strong><span>Length, mass, temperature, area, volume, speed, time and data.</span></span>
-        <span class="tag-section">School</span>
+        <span class="tag-section" data-tint="school">School</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/lcm-hcf/" data-name="lcm and hcf calculator" data-text="lcm and hcf calculator lcm and hcf of two or more numbers. math">
+          <li><a class="tool-card" href="./tools/lcm-hcf/" data-tint="school" data-text="lcm and hcf calculator lcm and hcf of two or more numbers. math">
         <span class="tool-ico" aria-hidden="true">🔢</span>
         <span class="tool-text"><strong>LCM and HCF Calculator</strong><span>LCM and HCF of two or more numbers.</span></span>
-        <span class="tag-section">School</span>
+        <span class="tag-section" data-tint="school">School</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/quadratic/" data-name="quadratic equation solver" data-text="quadratic equation solver roots, discriminant and vertex of ax² + bx + c = 0. math">
+          <li><a class="tool-card" href="./tools/quadratic/" data-tint="school" data-text="quadratic equation solver roots, discriminant and vertex of ax² + bx + c = 0. math">
         <span class="tool-ico" aria-hidden="true">📐</span>
         <span class="tool-text"><strong>Quadratic Equation Solver</strong><span>Roots, discriminant and vertex of ax² + bx + c = 0.</span></span>
-        <span class="tag-section">School</span>
+        <span class="tag-section" data-tint="school">School</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/stats/" data-name="mean, median and mode" data-text="mean, median and mode mean, median, mode, range and standard deviation. math">
+          <li><a class="tool-card" href="./tools/stats/" data-tint="school" data-text="mean, median and mode mean, median, mode, range and standard deviation. math">
         <span class="tool-ico" aria-hidden="true">📈</span>
         <span class="tool-text"><strong>Mean, Median and Mode</strong><span>Mean, median, mode, range and standard deviation.</span></span>
-        <span class="tag-section">School</span>
+        <span class="tag-section" data-tint="school">School</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/multiplication-table/" data-name="multiplication table" data-text="multiplication table the table of any number, as long as you need. math">
+          <li><a class="tool-card" href="./tools/multiplication-table/" data-tint="school" data-text="multiplication table the table of any number, as long as you need. math">
         <span class="tool-ico" aria-hidden="true">✖️</span>
         <span class="tool-text"><strong>Multiplication Table</strong><span>The table of any number, as long as you need.</span></span>
-        <span class="tag-section">School</span>
+        <span class="tag-section" data-tint="school">School</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/prime-factors/" data-name="prime and factors" data-text="prime and factors prime check, prime factorisation and all factors. math">
+          <li><a class="tool-card" href="./tools/prime-factors/" data-tint="school" data-text="prime and factors prime check, prime factorisation and all factors. math">
         <span class="tool-ico" aria-hidden="true">🧩</span>
         <span class="tool-text"><strong>Prime and Factors</strong><span>Prime check, prime factorisation and all factors.</span></span>
-        <span class="tag-section">School</span>
+        <span class="tag-section" data-tint="school">School</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/roman-numerals/" data-name="roman numeral converter" data-text="roman numeral converter numbers to roman numerals, and back. math">
+          <li><a class="tool-card" href="./tools/roman-numerals/" data-tint="school" data-text="roman numeral converter numbers to roman numerals, and back. math">
         <span class="tool-ico" aria-hidden="true">🏛️</span>
         <span class="tool-text"><strong>Roman Numeral Converter</strong><span>Numbers to Roman numerals, and back.</span></span>
-        <span class="tag-section">School</span>
+        <span class="tag-section" data-tint="school">School</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/percent-change/" data-name="percentage calculator" data-text="percentage calculator percent of a number, ratio and percentage change. math">
+          <li><a class="tool-card" href="./tools/percent-change/" data-tint="professional" data-text="percentage calculator percent of a number, ratio and percentage change. math">
         <span class="tool-ico" aria-hidden="true">％</span>
         <span class="tool-text"><strong>Percentage Calculator</strong><span>Percent of a number, ratio and percentage change.</span></span>
-        <span class="tag-section">Professionals</span>
+        <span class="tag-section" data-tint="professional">Professionals</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/age/" data-name="age calculator" data-text="age calculator discover your exact age from your date of birth. date &amp; time">
+          <li><a class="tool-card" href="./tools/age/" data-tint="school" data-text="age calculator discover your exact age from your date of birth. date &amp; time">
         <span class="tool-ico" aria-hidden="true">🎂</span>
         <span class="tool-text"><strong>Age Calculator</strong><span>Discover your exact age from your date of birth.</span></span>
-        <span class="tag-section">School</span>
+        <span class="tag-section" data-tint="school">School</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/date/" data-name="date calculator" data-text="date calculator calculate the difference between any two dates. date &amp; time">
+          <li><a class="tool-card" href="./tools/date/" data-tint="school" data-text="date calculator calculate the difference between any two dates. date &amp; time">
         <span class="tool-ico" aria-hidden="true">📅</span>
         <span class="tool-text"><strong>Date Calculator</strong><span>Calculate the difference between any two dates.</span></span>
-        <span class="tag-section">School</span>
+        <span class="tag-section" data-tint="school">School</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/exam-countdown/" data-name="exam countdown" data-text="exam countdown days, weeks and study hours left before your exam. study">
+          <li><a class="tool-card" href="./tools/exam-countdown/" data-tint="school" data-text="exam countdown days, weeks and study hours left before your exam. study">
         <span class="tool-ico" aria-hidden="true">⏳</span>
         <span class="tool-text"><strong>Exam Countdown</strong><span>Days, weeks and study hours left before your exam.</span></span>
-        <span class="tag-section">School</span>
+        <span class="tag-section" data-tint="school">School</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/pomodoro/" data-name="study timer" data-text="study timer focus sessions with breaks, using the pomodoro method. productivity">
+          <li><a class="tool-card" href="./tools/pomodoro/" data-tint="school" data-text="study timer focus sessions with breaks, using the pomodoro method. productivity">
         <span class="tool-ico" aria-hidden="true">🍅</span>
         <span class="tool-text"><strong>Study Timer</strong><span>Focus sessions with breaks, using the Pomodoro method.</span></span>
-        <span class="tag-section">School</span>
+        <span class="tag-section" data-tint="school">School</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/cgpa/" data-name="sgpa and cgpa calculator" data-text="sgpa and cgpa calculator sgpa for a semester, updated cgpa and approximate percentage. study">
+          <li><a class="tool-card" href="./tools/cgpa/" data-tint="college" data-text="sgpa and cgpa calculator sgpa for a semester, updated cgpa and approximate percentage. study">
         <span class="tool-ico" aria-hidden="true">🎯</span>
         <span class="tool-text"><strong>SGPA and CGPA Calculator</strong><span>SGPA for a semester, updated CGPA and approximate percentage.</span></span>
-        <span class="tag-section">College</span>
+        <span class="tag-section" data-tint="college">College</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/attendance/" data-name="attendance calculator" data-text="attendance calculator your attendance percentage and how many classes you can miss. study">
+          <li><a class="tool-card" href="./tools/attendance/" data-tint="college" data-text="attendance calculator your attendance percentage and how many classes you can miss. study">
         <span class="tool-ico" aria-hidden="true">🗓️</span>
         <span class="tool-text"><strong>Attendance Calculator</strong><span>Your attendance percentage and how many classes you can miss.</span></span>
-        <span class="tag-section">College</span>
+        <span class="tag-section" data-tint="college">College</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/target-marks/" data-name="marks needed calculator" data-text="marks needed calculator marks needed in the final exam to hit your target. study">
+          <li><a class="tool-card" href="./tools/target-marks/" data-tint="college" data-text="marks needed calculator marks needed in the final exam to hit your target. study">
         <span class="tool-ico" aria-hidden="true">🏁</span>
         <span class="tool-text"><strong>Marks Needed Calculator</strong><span>Marks needed in the final exam to hit your target.</span></span>
-        <span class="tag-section">College</span>
+        <span class="tag-section" data-tint="college">College</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/citation/" data-name="citation generator" data-text="citation generator apa and mla citations for websites and books. study">
+          <li><a class="tool-card" href="./tools/citation/" data-tint="college" data-text="citation generator apa and mla citations for websites and books. study">
         <span class="tool-ico" aria-hidden="true">📚</span>
         <span class="tool-text"><strong>Citation Generator</strong><span>APA and MLA citations for websites and books.</span></span>
-        <span class="tag-section">College</span>
+        <span class="tag-section" data-tint="college">College</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/words/" data-name="word counter" data-text="word counter analyse your text with live statistics. text &amp; code">
+          <li><a class="tool-card" href="./tools/words/" data-tint="school" data-text="word counter analyse your text with live statistics. text &amp; code">
         <span class="tool-ico" aria-hidden="true">✍️</span>
         <span class="tool-text"><strong>Word Counter</strong><span>Analyse your text with live statistics.</span></span>
-        <span class="tag-section">School</span>
+        <span class="tag-section" data-tint="school">School</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/text/" data-name="text case converter" data-text="text case converter convert your text into uppercase or lowercase. text &amp; code">
+          <li><a class="tool-card" href="./tools/text/" data-tint="college" data-text="text case converter convert your text into uppercase or lowercase. text &amp; code">
         <span class="tool-ico" aria-hidden="true">🔠</span>
         <span class="tool-text"><strong>Text Case Converter</strong><span>Convert your text into uppercase or lowercase.</span></span>
-        <span class="tag-section">College</span>
+        <span class="tag-section" data-tint="college">College</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/pdf/" data-name="pdf toolkit" data-text="pdf toolkit merge pdfs and explore useful pdf utilities in one place. files">
+          <li><a class="tool-card" href="./tools/pdf/" data-tint="college" data-text="pdf toolkit merge pdfs and explore useful pdf utilities in one place. files">
         <span class="tool-ico" aria-hidden="true">📄</span>
         <span class="tool-text"><strong>PDF Toolkit</strong><span>Merge PDFs and explore useful PDF utilities in one place.</span></span>
-        <span class="tag-section">College</span>
+        <span class="tag-section" data-tint="college">College</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/gst/" data-name="gst calculator" data-text="gst calculator calculate gst and final prices instantly. finance">
+          <li><a class="tool-card" href="./tools/gst/" data-tint="professional" data-text="gst calculator calculate gst and final prices instantly. finance">
         <span class="tool-ico" aria-hidden="true">🧾</span>
         <span class="tool-text"><strong>GST Calculator</strong><span>Calculate GST and final prices instantly.</span></span>
-        <span class="tag-section">Professionals</span>
+        <span class="tag-section" data-tint="professional">Professionals</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/emi/" data-name="emi calculator" data-text="emi calculator monthly emi, total interest and total payment for any loan. finance">
+          <li><a class="tool-card" href="./tools/emi/" data-tint="professional" data-text="emi calculator monthly emi, total interest and total payment for any loan. finance">
         <span class="tool-ico" aria-hidden="true">🏦</span>
         <span class="tool-text"><strong>EMI Calculator</strong><span>Monthly EMI, total interest and total payment for any loan.</span></span>
-        <span class="tag-section">Professionals</span>
+        <span class="tag-section" data-tint="professional">Professionals</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/sip/" data-name="sip calculator" data-text="sip calculator what a monthly investment could grow to over time. finance">
+          <li><a class="tool-card" href="./tools/sip/" data-tint="professional" data-text="sip calculator what a monthly investment could grow to over time. finance">
         <span class="tool-ico" aria-hidden="true">🌱</span>
         <span class="tool-text"><strong>SIP Calculator</strong><span>What a monthly investment could grow to over time.</span></span>
-        <span class="tag-section">Professionals</span>
+        <span class="tag-section" data-tint="professional">Professionals</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/compound-interest/" data-name="compound interest calculator" data-text="compound interest calculator compound and simple interest side by side. finance">
+          <li><a class="tool-card" href="./tools/compound-interest/" data-tint="professional" data-text="compound interest calculator compound and simple interest side by side. finance">
         <span class="tool-ico" aria-hidden="true">💹</span>
         <span class="tool-text"><strong>Compound Interest Calculator</strong><span>Compound and simple interest side by side.</span></span>
-        <span class="tag-section">Professionals</span>
+        <span class="tag-section" data-tint="professional">Professionals</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/profit-loss/" data-name="profit, loss and discount" data-text="profit, loss and discount profit or loss percentage, selling price and discounts. finance">
+          <li><a class="tool-card" href="./tools/profit-loss/" data-tint="professional" data-text="profit, loss and discount profit or loss percentage, selling price and discounts. finance">
         <span class="tool-ico" aria-hidden="true">🏷️</span>
         <span class="tool-text"><strong>Profit, Loss and Discount</strong><span>Profit or loss percentage, selling price and discounts.</span></span>
-        <span class="tag-section">Professionals</span>
+        <span class="tag-section" data-tint="professional">Professionals</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/salary/" data-name="salary converter" data-text="salary converter yearly, monthly, weekly, daily and hourly pay. finance">
+          <li><a class="tool-card" href="./tools/salary/" data-tint="professional" data-text="salary converter yearly, monthly, weekly, daily and hourly pay. finance">
         <span class="tool-ico" aria-hidden="true">💰</span>
         <span class="tool-text"><strong>Salary Converter</strong><span>Yearly, monthly, weekly, daily and hourly pay.</span></span>
-        <span class="tag-section">Professionals</span>
+        <span class="tag-section" data-tint="professional">Professionals</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/work-hours/" data-name="work hours calculator" data-text="work hours calculator hours worked between two times, after breaks. productivity">
+          <li><a class="tool-card" href="./tools/work-hours/" data-tint="professional" data-text="work hours calculator hours worked between two times, after breaks. productivity">
         <span class="tool-ico" aria-hidden="true">🕘</span>
         <span class="tool-text"><strong>Work Hours Calculator</strong><span>Hours worked between two times, after breaks.</span></span>
-        <span class="tag-section">Professionals</span>
+        <span class="tag-section" data-tint="professional">Professionals</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/business-days/" data-name="working days calculator" data-text="working days calculator working days between dates, or a date n working days away. date &amp; time">
+          <li><a class="tool-card" href="./tools/business-days/" data-tint="professional" data-text="working days calculator working days between dates, or a date n working days away. date &amp; time">
         <span class="tool-ico" aria-hidden="true">🗂️</span>
         <span class="tool-text"><strong>Working Days Calculator</strong><span>Working days between dates, or a date N working days away.</span></span>
-        <span class="tag-section">Professionals</span>
+        <span class="tag-section" data-tint="professional">Professionals</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/timezone/" data-name="time zone converter" data-text="time zone converter one meeting time, shown in several time zones. date &amp; time">
+          <li><a class="tool-card" href="./tools/timezone/" data-tint="professional" data-text="time zone converter one meeting time, shown in several time zones. date &amp; time">
         <span class="tool-ico" aria-hidden="true">🌍</span>
         <span class="tool-text"><strong>Time Zone Converter</strong><span>One meeting time, shown in several time zones.</span></span>
-        <span class="tag-section">Professionals</span>
+        <span class="tag-section" data-tint="professional">Professionals</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/json-formatter/" data-name="json formatter" data-text="json formatter format, minify and validate json. text &amp; code">
+          <li><a class="tool-card" href="./tools/json-formatter/" data-tint="professional" data-text="json formatter format, minify and validate json. text &amp; code">
         <span class="tool-ico" aria-hidden="true">🧾</span>
         <span class="tool-text"><strong>JSON Formatter</strong><span>Format, minify and validate JSON.</span></span>
-        <span class="tag-section">Professionals</span>
+        <span class="tag-section" data-tint="professional">Professionals</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/base64/" data-name="base64 encode and decode" data-text="base64 encode and decode encode text to base64, or decode it back. text &amp; code">
+          <li><a class="tool-card" href="./tools/base64/" data-tint="professional" data-text="base64 encode and decode encode text to base64, or decode it back. text &amp; code">
         <span class="tool-ico" aria-hidden="true">🔐</span>
         <span class="tool-text"><strong>Base64 Encode and Decode</strong><span>Encode text to Base64, or decode it back.</span></span>
-        <span class="tag-section">Professionals</span>
+        <span class="tag-section" data-tint="professional">Professionals</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/password/" data-name="password generator" data-text="password generator strong random passwords, made in your browser. text &amp; code">
+          <li><a class="tool-card" href="./tools/password/" data-tint="professional" data-text="password generator strong random passwords, made in your browser. text &amp; code">
         <span class="tool-ico" aria-hidden="true">🔑</span>
         <span class="tool-text"><strong>Password Generator</strong><span>Strong random passwords, made in your browser.</span></span>
-        <span class="tag-section">Professionals</span>
+        <span class="tag-section" data-tint="professional">Professionals</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/base-converter/" data-name="number base converter" data-text="number base converter binary, octal, decimal and hexadecimal conversions. text &amp; code">
+          <li><a class="tool-card" href="./tools/base-converter/" data-tint="college" data-text="number base converter binary, octal, decimal and hexadecimal conversions. text &amp; code">
         <span class="tool-ico" aria-hidden="true">💻</span>
         <span class="tool-text"><strong>Number Base Converter</strong><span>Binary, octal, decimal and hexadecimal conversions.</span></span>
-        <span class="tag-section">College</span>
+        <span class="tag-section" data-tint="college">College</span>
       </a></li>
-          <li><a class="tool-row" href="./tools/bmi/" data-name="bmi calculator" data-text="bmi calculator check your bmi using your body measurements. health">
+          <li><a class="tool-card" href="./tools/bmi/" data-tint="professional" data-text="bmi calculator check your bmi using your body measurements. health">
         <span class="tool-ico" aria-hidden="true">⚖️</span>
         <span class="tool-text"><strong>BMI Calculator</strong><span>Check your BMI using your body measurements.</span></span>
-        <span class="tag-section">Professionals</span>
+        <span class="tag-section" data-tint="professional">Professionals</span>
       </a></li>
         </ul>
         <p class="empty" id="empty" hidden>No tool matches that. Try a shorter word, like "loan" or "marks".</p>
       </section>
 
-      <section class="sheets" id="sheets" aria-label="Tools by audience">
-      <article class="sheet" data-section="school">
-        <div class="sheet-head paper-ruled">
+      <div id="browse">
+        <section class="audiences" aria-label="Tools by audience">
+        <a class="aud" data-tint="school" href="./school/">
+          <span class="aud-ico" aria-hidden="true">✏️</span>
           <h2>School students</h2>
           <p>Maths helpers, unit converters and study timers for classes 6 to 12.</p>
-        </div>
-        <ul class="sheet-body">
-          <li><a class="tool-row" href="./tools/percentage/" data-name="marks percentage calculator" data-text="marks percentage calculator find your percentage from obtained and total marks. study">
-        <span class="tool-ico" aria-hidden="true">📊</span>
-        <span class="tool-text"><strong>Marks Percentage Calculator</strong><span>Find your percentage from obtained and total marks.</span></span>
-      </a></li>
-          <li><a class="tool-row" href="./tools/scientific/" data-name="scientific calculator" data-text="scientific calculator trigonometry, logs, powers and brackets in one calculator. math">
-        <span class="tool-ico" aria-hidden="true">🧮</span>
-        <span class="tool-text"><strong>Scientific Calculator</strong><span>Trigonometry, logs, powers and brackets in one calculator.</span></span>
-      </a></li>
-          <li><a class="tool-row" href="./tools/unit-converter/" data-name="unit converter" data-text="unit converter length, mass, temperature, area, volume, speed, time and data. math">
-        <span class="tool-ico" aria-hidden="true">📏</span>
-        <span class="tool-text"><strong>Unit Converter</strong><span>Length, mass, temperature, area, volume, speed, time and data.</span></span>
-      </a></li>
-          <li><a class="tool-row" href="./tools/lcm-hcf/" data-name="lcm and hcf calculator" data-text="lcm and hcf calculator lcm and hcf of two or more numbers. math">
-        <span class="tool-ico" aria-hidden="true">🔢</span>
-        <span class="tool-text"><strong>LCM and HCF Calculator</strong><span>LCM and HCF of two or more numbers.</span></span>
-      </a></li>
-          <li><a class="tool-row" href="./tools/quadratic/" data-name="quadratic equation solver" data-text="quadratic equation solver roots, discriminant and vertex of ax² + bx + c = 0. math">
-        <span class="tool-ico" aria-hidden="true">📐</span>
-        <span class="tool-text"><strong>Quadratic Equation Solver</strong><span>Roots, discriminant and vertex of ax² + bx + c = 0.</span></span>
-      </a></li>
-          <li><a class="tool-row" href="./tools/stats/" data-name="mean, median and mode" data-text="mean, median and mode mean, median, mode, range and standard deviation. math">
-        <span class="tool-ico" aria-hidden="true">📈</span>
-        <span class="tool-text"><strong>Mean, Median and Mode</strong><span>Mean, median, mode, range and standard deviation.</span></span>
-      </a></li>
-        </ul>
-        <div class="sheet-foot">
-          <a class="sheet-more" href="./school/">See all 18 tools for school</a>
-        </div>
-      </article>
-
-      <article class="sheet" data-section="college">
-        <div class="sheet-head paper-graph">
+          <ul>
+            <li>📊 Marks Percentage Calculator</li>
+            <li>🧮 Scientific Calculator</li>
+            <li>📏 Unit Converter</li>
+            <li>🔢 LCM and HCF Calculator</li>
+          </ul>
+          <span class="aud-cta">Browse 18 tools</span>
+        </a>
+        <a class="aud" data-tint="college" href="./college/">
+          <span class="aud-ico" aria-hidden="true">🎓</span>
           <h2>College students</h2>
           <p>CGPA, attendance, target marks, citations and everyday tools for coursework.</p>
-        </div>
-        <ul class="sheet-body">
-          <li><a class="tool-row" href="./tools/percentage/" data-name="marks percentage calculator" data-text="marks percentage calculator find your percentage from obtained and total marks. study">
-        <span class="tool-ico" aria-hidden="true">📊</span>
-        <span class="tool-text"><strong>Marks Percentage Calculator</strong><span>Find your percentage from obtained and total marks.</span></span>
+          <ul>
+            <li>📊 Marks Percentage Calculator</li>
+            <li>🧮 Scientific Calculator</li>
+            <li>📏 Unit Converter</li>
+            <li>📐 Quadratic Equation Solver</li>
+          </ul>
+          <span class="aud-cta">Browse 20 tools</span>
+        </a>
+        <a class="aud" data-tint="professional" href="./professionals/">
+          <span class="aud-ico" aria-hidden="true">💼</span>
+          <h2>Working professionals</h2>
+          <p>EMI, SIP, GST, salary, time zones, JSON and other tools for the working day.</p>
+          <ul>
+            <li>％ Percentage Calculator</li>
+            <li>📅 Date Calculator</li>
+            <li>🍅 Study Timer</li>
+            <li>✍️ Word Counter</li>
+          </ul>
+          <span class="aud-cta">Browse 20 tools</span>
+        </a>
+        </section>
+
+        <section class="block">
+          <h2>Popular tools</h2>
+          <ul class="tool-grid">
+            <li><a class="tool-card" href="./tools/cgpa/" data-tint="college" data-text="sgpa and cgpa calculator sgpa for a semester, updated cgpa and approximate percentage. study">
+        <span class="tool-ico" aria-hidden="true">🎯</span>
+        <span class="tool-text"><strong>SGPA and CGPA Calculator</strong><span>SGPA for a semester, updated CGPA and approximate percentage.</span></span>
       </a></li>
-          <li><a class="tool-row" href="./tools/scientific/" data-name="scientific calculator" data-text="scientific calculator trigonometry, logs, powers and brackets in one calculator. math">
+            <li><a class="tool-card" href="./tools/emi/" data-tint="professional" data-text="emi calculator monthly emi, total interest and total payment for any loan. finance">
+        <span class="tool-ico" aria-hidden="true">🏦</span>
+        <span class="tool-text"><strong>EMI Calculator</strong><span>Monthly EMI, total interest and total payment for any loan.</span></span>
+      </a></li>
+            <li><a class="tool-card" href="./tools/scientific/" data-tint="school" data-text="scientific calculator trigonometry, logs, powers and brackets in one calculator. math">
         <span class="tool-ico" aria-hidden="true">🧮</span>
         <span class="tool-text"><strong>Scientific Calculator</strong><span>Trigonometry, logs, powers and brackets in one calculator.</span></span>
       </a></li>
-          <li><a class="tool-row" href="./tools/unit-converter/" data-name="unit converter" data-text="unit converter length, mass, temperature, area, volume, speed, time and data. math">
+            <li><a class="tool-card" href="./tools/unit-converter/" data-tint="school" data-text="unit converter length, mass, temperature, area, volume, speed, time and data. math">
         <span class="tool-ico" aria-hidden="true">📏</span>
         <span class="tool-text"><strong>Unit Converter</strong><span>Length, mass, temperature, area, volume, speed, time and data.</span></span>
       </a></li>
-          <li><a class="tool-row" href="./tools/quadratic/" data-name="quadratic equation solver" data-text="quadratic equation solver roots, discriminant and vertex of ax² + bx + c = 0. math">
-        <span class="tool-ico" aria-hidden="true">📐</span>
-        <span class="tool-text"><strong>Quadratic Equation Solver</strong><span>Roots, discriminant and vertex of ax² + bx + c = 0.</span></span>
-      </a></li>
-          <li><a class="tool-row" href="./tools/stats/" data-name="mean, median and mode" data-text="mean, median and mode mean, median, mode, range and standard deviation. math">
-        <span class="tool-ico" aria-hidden="true">📈</span>
-        <span class="tool-text"><strong>Mean, Median and Mode</strong><span>Mean, median, mode, range and standard deviation.</span></span>
-      </a></li>
-          <li><a class="tool-row" href="./tools/exam-countdown/" data-name="exam countdown" data-text="exam countdown days, weeks and study hours left before your exam. study">
-        <span class="tool-ico" aria-hidden="true">⏳</span>
-        <span class="tool-text"><strong>Exam Countdown</strong><span>Days, weeks and study hours left before your exam.</span></span>
-      </a></li>
-        </ul>
-        <div class="sheet-foot">
-          <a class="sheet-more" href="./college/">See all 20 tools for college</a>
-        </div>
-      </article>
-
-      <article class="sheet" data-section="professional">
-        <div class="sheet-head paper-ledger">
-          <h2>Working professionals</h2>
-          <p>EMI, SIP, GST, salary, time zones, JSON and other tools for the working day.</p>
-        </div>
-        <ul class="sheet-body">
-          <li><a class="tool-row" href="./tools/percent-change/" data-name="percentage calculator" data-text="percentage calculator percent of a number, ratio and percentage change. math">
-        <span class="tool-ico" aria-hidden="true">％</span>
-        <span class="tool-text"><strong>Percentage Calculator</strong><span>Percent of a number, ratio and percentage change.</span></span>
-      </a></li>
-          <li><a class="tool-row" href="./tools/date/" data-name="date calculator" data-text="date calculator calculate the difference between any two dates. date &amp; time">
-        <span class="tool-ico" aria-hidden="true">📅</span>
-        <span class="tool-text"><strong>Date Calculator</strong><span>Calculate the difference between any two dates.</span></span>
-      </a></li>
-          <li><a class="tool-row" href="./tools/pomodoro/" data-name="study timer" data-text="study timer focus sessions with breaks, using the pomodoro method. productivity">
-        <span class="tool-ico" aria-hidden="true">🍅</span>
-        <span class="tool-text"><strong>Study Timer</strong><span>Focus sessions with breaks, using the Pomodoro method.</span></span>
-      </a></li>
-          <li><a class="tool-row" href="./tools/words/" data-name="word counter" data-text="word counter analyse your text with live statistics. text &amp; code">
-        <span class="tool-ico" aria-hidden="true">✍️</span>
-        <span class="tool-text"><strong>Word Counter</strong><span>Analyse your text with live statistics.</span></span>
-      </a></li>
-          <li><a class="tool-row" href="./tools/text/" data-name="text case converter" data-text="text case converter convert your text into uppercase or lowercase. text &amp; code">
-        <span class="tool-ico" aria-hidden="true">🔠</span>
-        <span class="tool-text"><strong>Text Case Converter</strong><span>Convert your text into uppercase or lowercase.</span></span>
-      </a></li>
-          <li><a class="tool-row" href="./tools/pdf/" data-name="pdf toolkit" data-text="pdf toolkit merge pdfs and explore useful pdf utilities in one place. files">
+            <li><a class="tool-card" href="./tools/pdf/" data-tint="college" data-text="pdf toolkit merge pdfs and explore useful pdf utilities in one place. files">
         <span class="tool-ico" aria-hidden="true">📄</span>
         <span class="tool-text"><strong>PDF Toolkit</strong><span>Merge PDFs and explore useful PDF utilities in one place.</span></span>
       </a></li>
-        </ul>
-        <div class="sheet-foot">
-          <a class="sheet-more" href="./professionals/">See all 20 tools for professionals</a>
-        </div>
-      </article>
-      </section>
+            <li><a class="tool-card" href="./tools/password/" data-tint="professional" data-text="password generator strong random passwords, made in your browser. text &amp; code">
+        <span class="tool-ico" aria-hidden="true">🔑</span>
+        <span class="tool-text"><strong>Password Generator</strong><span>Strong random passwords, made in your browser.</span></span>
+      </a></li>
+            <li><a class="tool-card" href="./tools/timezone/" data-tint="professional" data-text="time zone converter one meeting time, shown in several time zones. date &amp; time">
+        <span class="tool-ico" aria-hidden="true">🌍</span>
+        <span class="tool-text"><strong>Time Zone Converter</strong><span>One meeting time, shown in several time zones.</span></span>
+      </a></li>
+            <li><a class="tool-card" href="./tools/pomodoro/" data-tint="school" data-text="study timer focus sessions with breaks, using the pomodoro method. productivity">
+        <span class="tool-ico" aria-hidden="true">🍅</span>
+        <span class="tool-text"><strong>Study Timer</strong><span>Focus sessions with breaks, using the Pomodoro method.</span></span>
+      </a></li>
+            <li><a class="tool-card" href="./tools/attendance/" data-tint="college" data-text="attendance calculator your attendance percentage and how many classes you can miss. study">
+        <span class="tool-ico" aria-hidden="true">🗓️</span>
+        <span class="tool-text"><strong>Attendance Calculator</strong><span>Your attendance percentage and how many classes you can miss.</span></span>
+      </a></li>
+          </ul>
+        </section>
 
-      <section class="facts" id="facts">
-        <div>
-          <h2>Free, no signup</h2>
-          <p>Open a tool and use it. There are no accounts and no limits.</p>
-        </div>
-        <div>
-          <h2>Private by design</h2>
-          <p>Calculations and files stay in your browser. Nothing you type is sent to a server.</p>
-        </div>
-        <div>
-          <h2>Built for your phone</h2>
-          <p>Every tool works on a small screen, so it is handy in class, in the library or on the move.</p>
-        </div>
-      </section>
+        <section class="facts">
+          <div class="fact"><h3>Free, no signup</h3><p>Open a tool and use it. No accounts and no limits.</p></div>
+          <div class="fact"><h3>Private by design</h3><p>Calculations and files stay in your browser. Nothing you type is sent to a server.</p></div>
+          <div class="fact"><h3>Built for your phone</h3><p>Every tool works on a small screen, so it is handy in class or on the move.</p></div>
+        </section>
+      </div>
     </div>
   </main>
 
   <footer>
     <div class="footer-inner">
       <div>
-        <div class="logo"><span class="logo-mark" aria-hidden="true"></span>ToolNest</div>
+        <div class="logo"><span class="logo-mark" aria-hidden="true">T</span>ToolNest</div>
         <p>Free tools for school, college and work. They run in your browser and need no signup.</p>
       </div>
       <div>

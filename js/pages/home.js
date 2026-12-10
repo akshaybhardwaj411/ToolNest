@@ -1,5 +1,5 @@
 /* Entry for the homepage: search across every tool. */
-import "../core/theme.js";
+import "../core/boot.js";
 import { $ } from "../core/dom.js";
 
 /* Old single-page links (index.html#tool-age) -> tool pages */
@@ -7,15 +7,14 @@ if (location.hash.startsWith("#tool-")) {
   location.replace("tools/" + location.hash.slice(6) + "/");
 }
 
-const rows = [...document.querySelectorAll("#searchResults .tool-row")];
+const rows = [...document.querySelectorAll("#searchResults .tool-card")];
 
 function search() {
   const q = $("search").value.toLowerCase().trim();
   const searching = q !== "";
 
   $("searchResults").hidden = !searching;
-  $("sheets").hidden = searching;
-  $("facts").hidden = searching;
+  $("browse").hidden = searching;
 
   let visible = 0;
   rows.forEach(row => {

@@ -3,28 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f2f5fa">
+  <meta name="theme-color" content="#2563eb">
   <meta name="description" content="Solve ax² + bx + c = 0 and see the discriminant and nature of the roots.">
   <title>Quadratic Equation Solver - Free Online Tool | ToolNest</title>
   <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Young+Serif&display=swap">
-  <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/home.css">
-  <link rel="stylesheet" href="../../css/tool.css">
+  <link rel="stylesheet" href="../../css/app.css">
+  <link rel="modulepreload" href="../../js/pages/tool.js">
+  <link rel="modulepreload" href="../../js/core/boot.js">
+  <link rel="modulepreload" href="../../js/core/theme.js">
+  <link rel="modulepreload" href="../../js/core/prefetch.js">
+  <link rel="modulepreload" href="../../js/core/dom.js">
+  <link rel="modulepreload" href="../../js/core/result.js">
+  <link rel="modulepreload" href="../../js/core/tool-runtime.js">
+  <link rel="modulepreload" href="../../js/tools/quadratic.js">
+  <link rel="modulepreload" href="../../js/core/ui.js">
 </head>
 
 <body data-section="school" data-tool="quadratic">
 
   <header class="topbar">
     <nav class="nav" aria-label="Main">
-      <a href="../../index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">ToolNest</span></a>
+      <a href="../../index.html" class="logo"><span class="logo-mark" aria-hidden="true">T</span><span class="logo-text">ToolNest</span></a>
 
       <div class="nav-right">
-        <a class="nav-link" href="../../school/"><span class="dot dot-school"></span>School</a>
-        <a class="nav-link" href="../../college/"><span class="dot dot-college"></span>College</a>
-        <a class="nav-link" href="../../professionals/"><span class="dot dot-professional"></span>Professionals</a>
+        <a class="nav-link" href="../../school/">School</a>
+        <a class="nav-link" href="../../college/">College</a>
+        <a class="nav-link" href="../../professionals/">Professionals</a>
         <button class="theme-btn" id="themeBtn" aria-label="Switch between light and dark theme">☾</button>
       </div>
     </nav>
@@ -41,7 +45,7 @@
     <div class="workspace-heading">
       <h1>Quadratic Equation Solver</h1>
       <p>Solve ax² + bx + c = 0 and see the discriminant and nature of the roots.</p>
-      <div class="also-in">Also useful for<a href="../../college/"><span class="dot dot-college"></span>college students</a></div>
+      <div class="also-in">Also useful for<a href="../../college/">college students</a></div>
     </div>
 
     <div class="workspace-layout">
@@ -102,16 +106,16 @@
 
     <section class="related">
       <h2>More school tools</h2>
-      <ul class="row-grid">
-        <li><a class="tool-row" href="../../tools/scientific/" data-name="scientific calculator" data-text="scientific calculator trigonometry, logs, powers and brackets in one calculator. math">
+      <ul class="tool-grid">
+        <li><a class="tool-card" href="../../tools/scientific/" data-tint="school" data-text="scientific calculator trigonometry, logs, powers and brackets in one calculator. math">
         <span class="tool-ico" aria-hidden="true">🧮</span>
         <span class="tool-text"><strong>Scientific Calculator</strong><span>Trigonometry, logs, powers and brackets in one calculator.</span></span>
       </a></li>
-        <li><a class="tool-row" href="../../tools/unit-converter/" data-name="unit converter" data-text="unit converter length, mass, temperature, area, volume, speed, time and data. math">
+        <li><a class="tool-card" href="../../tools/unit-converter/" data-tint="school" data-text="unit converter length, mass, temperature, area, volume, speed, time and data. math">
         <span class="tool-ico" aria-hidden="true">📏</span>
         <span class="tool-text"><strong>Unit Converter</strong><span>Length, mass, temperature, area, volume, speed, time and data.</span></span>
       </a></li>
-        <li><a class="tool-row" href="../../tools/lcm-hcf/" data-name="lcm and hcf calculator" data-text="lcm and hcf calculator lcm and hcf of two or more numbers. math">
+        <li><a class="tool-card" href="../../tools/lcm-hcf/" data-tint="school" data-text="lcm and hcf calculator lcm and hcf of two or more numbers. math">
         <span class="tool-ico" aria-hidden="true">🔢</span>
         <span class="tool-text"><strong>LCM and HCF Calculator</strong><span>LCM and HCF of two or more numbers.</span></span>
       </a></li>
@@ -122,7 +126,7 @@
   <footer>
     <div class="footer-inner">
       <div>
-        <div class="logo"><span class="logo-mark" aria-hidden="true"></span>ToolNest</div>
+        <div class="logo"><span class="logo-mark" aria-hidden="true">T</span>ToolNest</div>
         <p>Free tools for school, college and work. They run in your browser and need no signup.</p>
       </div>
       <div>

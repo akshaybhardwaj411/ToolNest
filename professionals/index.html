@@ -3,47 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f2f5fa">
+  <meta name="theme-color" content="#2563eb">
   <meta name="description" content="Free online tools for working professionals: EMI, SIP, GST, salary calculator, time zone planner, JSON formatter, password generator and more.">
   <title>Free Tools for Working professionals - ToolNest</title>
   <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Young+Serif&display=swap">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/home.css">
-  <link rel="stylesheet" href="../css/tool.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="modulepreload" href="../js/pages/section.js">
+  <link rel="modulepreload" href="../js/core/boot.js">
+  <link rel="modulepreload" href="../js/core/theme.js">
+  <link rel="modulepreload" href="../js/core/prefetch.js">
+  <link rel="modulepreload" href="../js/core/dom.js">
 </head>
 
 <body data-section="professional">
 
   <header class="topbar">
     <nav class="nav" aria-label="Main">
-      <a href="../index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">ToolNest</span></a>
+      <a href="../index.html" class="logo"><span class="logo-mark" aria-hidden="true">T</span><span class="logo-text">ToolNest</span></a>
 
       <div class="nav-right">
-        <a class="nav-link" href="../school/"><span class="dot dot-school"></span>School</a>
-        <a class="nav-link" href="../college/"><span class="dot dot-college"></span>College</a>
-        <a class="nav-link" href="../professionals/" aria-current="page"><span class="dot dot-professional"></span>Professionals</a>
+        <a class="nav-link" href="../school/">School</a>
+        <a class="nav-link" href="../college/">College</a>
+        <a class="nav-link" href="../professionals/" aria-current="page">Professionals</a>
         <button class="theme-btn" id="themeBtn" aria-label="Switch between light and dark theme">☾</button>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="section-hero paper-ledger">
-      <div class="container">
-        <ol class="crumbs"><li><a href="../index.html">Home</a></li><li>Working professionals</li></ol>
+    <section class="section-head container">
+      <ol class="crumbs"><li><a href="../index.html">Home</a></li><li>Working professionals</li></ol>
+      <div class="head-row">
+        <span class="aud-ico" data-tint="professional" aria-hidden="true">💼</span>
         <h1>Quick numbers for work and money.</h1>
-        <p><span class="lede">EMI, SIP, GST, salary, time zones, JSON and other tools for the working day. 20 free tools.</span></p>
       </div>
-    </section>
+      <p>EMI, SIP, GST, salary, time zones, JSON and other tools for the working day. 20 free tools.</p>
 
-    <div class="container section-tools">
       <div class="section-bar">
         <div class="search-wrap">
-          <label for="search">Search professionals tools</label>
-          <input class="search" id="search" type="search" placeholder="Search by name or topic" autocomplete="off">
+          <label class="sr-only" for="search">Search professionals tools</label>
+          <input class="search" id="search" type="search" placeholder="Search professionals tools" autocomplete="off">
         </div>
         <div class="chips" id="chips" role="group" aria-label="Filter by type">
           <button type="button" class="chip" data-category="All" aria-pressed="true">All</button>
@@ -56,11 +55,13 @@
           <button type="button" class="chip" data-category="Health" aria-pressed="false">Health</button>
         </div>
       </div>
+    </section>
 
+    <div class="container">
       <section class="group" data-category="Math">
         <h2>Math</h2>
-        <ul class="row-grid">
-          <li><a class="tool-row" href="../tools/percent-change/" data-name="percentage calculator" data-text="percentage calculator percent of a number, ratio and percentage change. math">
+        <ul class="tool-grid">
+          <li><a class="tool-card" href="../tools/percent-change/" data-tint="professional" data-text="percentage calculator percent of a number, ratio and percentage change. math">
         <span class="tool-ico" aria-hidden="true">％</span>
         <span class="tool-text"><strong>Percentage Calculator</strong><span>Percent of a number, ratio and percentage change.</span></span>
       </a></li>
@@ -69,12 +70,12 @@
 
       <section class="group" data-category="Productivity">
         <h2>Productivity</h2>
-        <ul class="row-grid">
-          <li><a class="tool-row" href="../tools/pomodoro/" data-name="study timer" data-text="study timer focus sessions with breaks, using the pomodoro method. productivity">
+        <ul class="tool-grid">
+          <li><a class="tool-card" href="../tools/pomodoro/" data-tint="school" data-text="study timer focus sessions with breaks, using the pomodoro method. productivity">
         <span class="tool-ico" aria-hidden="true">🍅</span>
         <span class="tool-text"><strong>Study Timer</strong><span>Focus sessions with breaks, using the Pomodoro method.</span></span>
       </a></li>
-          <li><a class="tool-row" href="../tools/work-hours/" data-name="work hours calculator" data-text="work hours calculator hours worked between two times, after breaks. productivity">
+          <li><a class="tool-card" href="../tools/work-hours/" data-tint="professional" data-text="work hours calculator hours worked between two times, after breaks. productivity">
         <span class="tool-ico" aria-hidden="true">🕘</span>
         <span class="tool-text"><strong>Work Hours Calculator</strong><span>Hours worked between two times, after breaks.</span></span>
       </a></li>
@@ -83,28 +84,28 @@
 
       <section class="group" data-category="Finance">
         <h2>Finance</h2>
-        <ul class="row-grid">
-          <li><a class="tool-row" href="../tools/gst/" data-name="gst calculator" data-text="gst calculator calculate gst and final prices instantly. finance">
+        <ul class="tool-grid">
+          <li><a class="tool-card" href="../tools/gst/" data-tint="professional" data-text="gst calculator calculate gst and final prices instantly. finance">
         <span class="tool-ico" aria-hidden="true">🧾</span>
         <span class="tool-text"><strong>GST Calculator</strong><span>Calculate GST and final prices instantly.</span></span>
       </a></li>
-          <li><a class="tool-row" href="../tools/emi/" data-name="emi calculator" data-text="emi calculator monthly emi, total interest and total payment for any loan. finance">
+          <li><a class="tool-card" href="../tools/emi/" data-tint="professional" data-text="emi calculator monthly emi, total interest and total payment for any loan. finance">
         <span class="tool-ico" aria-hidden="true">🏦</span>
         <span class="tool-text"><strong>EMI Calculator</strong><span>Monthly EMI, total interest and total payment for any loan.</span></span>
       </a></li>
-          <li><a class="tool-row" href="../tools/sip/" data-name="sip calculator" data-text="sip calculator what a monthly investment could grow to over time. finance">
+          <li><a class="tool-card" href="../tools/sip/" data-tint="professional" data-text="sip calculator what a monthly investment could grow to over time. finance">
         <span class="tool-ico" aria-hidden="true">🌱</span>
         <span class="tool-text"><strong>SIP Calculator</strong><span>What a monthly investment could grow to over time.</span></span>
       </a></li>
-          <li><a class="tool-row" href="../tools/compound-interest/" data-name="compound interest calculator" data-text="compound interest calculator compound and simple interest side by side. finance">
+          <li><a class="tool-card" href="../tools/compound-interest/" data-tint="professional" data-text="compound interest calculator compound and simple interest side by side. finance">
         <span class="tool-ico" aria-hidden="true">💹</span>
         <span class="tool-text"><strong>Compound Interest Calculator</strong><span>Compound and simple interest side by side.</span></span>
       </a></li>
-          <li><a class="tool-row" href="../tools/profit-loss/" data-name="profit, loss and discount" data-text="profit, loss and discount profit or loss percentage, selling price and discounts. finance">
+          <li><a class="tool-card" href="../tools/profit-loss/" data-tint="professional" data-text="profit, loss and discount profit or loss percentage, selling price and discounts. finance">
         <span class="tool-ico" aria-hidden="true">🏷️</span>
         <span class="tool-text"><strong>Profit, Loss and Discount</strong><span>Profit or loss percentage, selling price and discounts.</span></span>
       </a></li>
-          <li><a class="tool-row" href="../tools/salary/" data-name="salary converter" data-text="salary converter yearly, monthly, weekly, daily and hourly pay. finance">
+          <li><a class="tool-card" href="../tools/salary/" data-tint="professional" data-text="salary converter yearly, monthly, weekly, daily and hourly pay. finance">
         <span class="tool-ico" aria-hidden="true">💰</span>
         <span class="tool-text"><strong>Salary Converter</strong><span>Yearly, monthly, weekly, daily and hourly pay.</span></span>
       </a></li>
@@ -113,16 +114,16 @@
 
       <section class="group" data-category="Date &amp; Time">
         <h2>Date &amp; Time</h2>
-        <ul class="row-grid">
-          <li><a class="tool-row" href="../tools/date/" data-name="date calculator" data-text="date calculator calculate the difference between any two dates. date &amp; time">
+        <ul class="tool-grid">
+          <li><a class="tool-card" href="../tools/date/" data-tint="school" data-text="date calculator calculate the difference between any two dates. date &amp; time">
         <span class="tool-ico" aria-hidden="true">📅</span>
         <span class="tool-text"><strong>Date Calculator</strong><span>Calculate the difference between any two dates.</span></span>
       </a></li>
-          <li><a class="tool-row" href="../tools/business-days/" data-name="working days calculator" data-text="working days calculator working days between dates, or a date n working days away. date &amp; time">
+          <li><a class="tool-card" href="../tools/business-days/" data-tint="professional" data-text="working days calculator working days between dates, or a date n working days away. date &amp; time">
         <span class="tool-ico" aria-hidden="true">🗂️</span>
         <span class="tool-text"><strong>Working Days Calculator</strong><span>Working days between dates, or a date N working days away.</span></span>
       </a></li>
-          <li><a class="tool-row" href="../tools/timezone/" data-name="time zone converter" data-text="time zone converter one meeting time, shown in several time zones. date &amp; time">
+          <li><a class="tool-card" href="../tools/timezone/" data-tint="professional" data-text="time zone converter one meeting time, shown in several time zones. date &amp; time">
         <span class="tool-ico" aria-hidden="true">🌍</span>
         <span class="tool-text"><strong>Time Zone Converter</strong><span>One meeting time, shown in several time zones.</span></span>
       </a></li>
@@ -131,28 +132,28 @@
 
       <section class="group" data-category="Text &amp; Code">
         <h2>Text &amp; Code</h2>
-        <ul class="row-grid">
-          <li><a class="tool-row" href="../tools/words/" data-name="word counter" data-text="word counter analyse your text with live statistics. text &amp; code">
+        <ul class="tool-grid">
+          <li><a class="tool-card" href="../tools/words/" data-tint="school" data-text="word counter analyse your text with live statistics. text &amp; code">
         <span class="tool-ico" aria-hidden="true">✍️</span>
         <span class="tool-text"><strong>Word Counter</strong><span>Analyse your text with live statistics.</span></span>
       </a></li>
-          <li><a class="tool-row" href="../tools/text/" data-name="text case converter" data-text="text case converter convert your text into uppercase or lowercase. text &amp; code">
+          <li><a class="tool-card" href="../tools/text/" data-tint="college" data-text="text case converter convert your text into uppercase or lowercase. text &amp; code">
         <span class="tool-ico" aria-hidden="true">🔠</span>
         <span class="tool-text"><strong>Text Case Converter</strong><span>Convert your text into uppercase or lowercase.</span></span>
       </a></li>
-          <li><a class="tool-row" href="../tools/json-formatter/" data-name="json formatter" data-text="json formatter format, minify and validate json. text &amp; code">
+          <li><a class="tool-card" href="../tools/json-formatter/" data-tint="professional" data-text="json formatter format, minify and validate json. text &amp; code">
         <span class="tool-ico" aria-hidden="true">🧾</span>
         <span class="tool-text"><strong>JSON Formatter</strong><span>Format, minify and validate JSON.</span></span>
       </a></li>
-          <li><a class="tool-row" href="../tools/base64/" data-name="base64 encode and decode" data-text="base64 encode and decode encode text to base64, or decode it back. text &amp; code">
+          <li><a class="tool-card" href="../tools/base64/" data-tint="professional" data-text="base64 encode and decode encode text to base64, or decode it back. text &amp; code">
         <span class="tool-ico" aria-hidden="true">🔐</span>
         <span class="tool-text"><strong>Base64 Encode and Decode</strong><span>Encode text to Base64, or decode it back.</span></span>
       </a></li>
-          <li><a class="tool-row" href="../tools/password/" data-name="password generator" data-text="password generator strong random passwords, made in your browser. text &amp; code">
+          <li><a class="tool-card" href="../tools/password/" data-tint="professional" data-text="password generator strong random passwords, made in your browser. text &amp; code">
         <span class="tool-ico" aria-hidden="true">🔑</span>
         <span class="tool-text"><strong>Password Generator</strong><span>Strong random passwords, made in your browser.</span></span>
       </a></li>
-          <li><a class="tool-row" href="../tools/base-converter/" data-name="number base converter" data-text="number base converter binary, octal, decimal and hexadecimal conversions. text &amp; code">
+          <li><a class="tool-card" href="../tools/base-converter/" data-tint="college" data-text="number base converter binary, octal, decimal and hexadecimal conversions. text &amp; code">
         <span class="tool-ico" aria-hidden="true">💻</span>
         <span class="tool-text"><strong>Number Base Converter</strong><span>Binary, octal, decimal and hexadecimal conversions.</span></span>
       </a></li>
@@ -161,8 +162,8 @@
 
       <section class="group" data-category="Files">
         <h2>Files</h2>
-        <ul class="row-grid">
-          <li><a class="tool-row" href="../tools/pdf/" data-name="pdf toolkit" data-text="pdf toolkit merge pdfs and explore useful pdf utilities in one place. files">
+        <ul class="tool-grid">
+          <li><a class="tool-card" href="../tools/pdf/" data-tint="college" data-text="pdf toolkit merge pdfs and explore useful pdf utilities in one place. files">
         <span class="tool-ico" aria-hidden="true">📄</span>
         <span class="tool-text"><strong>PDF Toolkit</strong><span>Merge PDFs and explore useful PDF utilities in one place.</span></span>
       </a></li>
@@ -171,8 +172,8 @@
 
       <section class="group" data-category="Health">
         <h2>Health</h2>
-        <ul class="row-grid">
-          <li><a class="tool-row" href="../tools/bmi/" data-name="bmi calculator" data-text="bmi calculator check your bmi using your body measurements. health">
+        <ul class="tool-grid">
+          <li><a class="tool-card" href="../tools/bmi/" data-tint="professional" data-text="bmi calculator check your bmi using your body measurements. health">
         <span class="tool-ico" aria-hidden="true">⚖️</span>
         <span class="tool-text"><strong>BMI Calculator</strong><span>Check your BMI using your body measurements.</span></span>
       </a></li>
@@ -183,7 +184,7 @@
 
       <section class="other-sections">
         <h2>Also on ToolNest</h2>
-        <ul><li><a href="../school/"><span class="dot dot-school"></span>School students</a></li><li><a href="../college/"><span class="dot dot-college"></span>College students</a></li></ul>
+        <ul><li><a href="../school/">✏️ School students</a></li><li><a href="../college/">🎓 College students</a></li></ul>
       </section>
     </div>
   </main>
@@ -191,7 +192,7 @@
   <footer>
     <div class="footer-inner">
       <div>
-        <div class="logo"><span class="logo-mark" aria-hidden="true"></span>ToolNest</div>
+        <div class="logo"><span class="logo-mark" aria-hidden="true">T</span>ToolNest</div>
         <p>Free tools for school, college and work. They run in your browser and need no signup.</p>
       </div>
       <div>

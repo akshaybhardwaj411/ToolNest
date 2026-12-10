@@ -3,28 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f2f5fa">
+  <meta name="theme-color" content="#2563eb">
   <meta name="description" content="Find the hours worked between a start and end time, after breaks, for a day or a whole week.">
   <title>Work Hours Calculator - Free Online Tool | ToolNest</title>
   <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Young+Serif&display=swap">
-  <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/home.css">
-  <link rel="stylesheet" href="../../css/tool.css">
+  <link rel="stylesheet" href="../../css/app.css">
+  <link rel="modulepreload" href="../../js/pages/tool.js">
+  <link rel="modulepreload" href="../../js/core/boot.js">
+  <link rel="modulepreload" href="../../js/core/theme.js">
+  <link rel="modulepreload" href="../../js/core/prefetch.js">
+  <link rel="modulepreload" href="../../js/core/dom.js">
+  <link rel="modulepreload" href="../../js/core/result.js">
+  <link rel="modulepreload" href="../../js/core/tool-runtime.js">
+  <link rel="modulepreload" href="../../js/tools/work-hours.js">
+  <link rel="modulepreload" href="../../js/core/ui.js">
 </head>
 
 <body data-section="professional" data-tool="work-hours">
 
   <header class="topbar">
     <nav class="nav" aria-label="Main">
-      <a href="../../index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">ToolNest</span></a>
+      <a href="../../index.html" class="logo"><span class="logo-mark" aria-hidden="true">T</span><span class="logo-text">ToolNest</span></a>
 
       <div class="nav-right">
-        <a class="nav-link" href="../../school/"><span class="dot dot-school"></span>School</a>
-        <a class="nav-link" href="../../college/"><span class="dot dot-college"></span>College</a>
-        <a class="nav-link" href="../../professionals/"><span class="dot dot-professional"></span>Professionals</a>
+        <a class="nav-link" href="../../school/">School</a>
+        <a class="nav-link" href="../../college/">College</a>
+        <a class="nav-link" href="../../professionals/">Professionals</a>
         <button class="theme-btn" id="themeBtn" aria-label="Switch between light and dark theme">☾</button>
       </div>
     </nav>
@@ -104,16 +108,16 @@
 
     <section class="related">
       <h2>More professionals tools</h2>
-      <ul class="row-grid">
-        <li><a class="tool-row" href="../../tools/pomodoro/" data-name="study timer" data-text="study timer focus sessions with breaks, using the pomodoro method. productivity">
+      <ul class="tool-grid">
+        <li><a class="tool-card" href="../../tools/pomodoro/" data-tint="school" data-text="study timer focus sessions with breaks, using the pomodoro method. productivity">
         <span class="tool-ico" aria-hidden="true">🍅</span>
         <span class="tool-text"><strong>Study Timer</strong><span>Focus sessions with breaks, using the Pomodoro method.</span></span>
       </a></li>
-        <li><a class="tool-row" href="../../tools/percent-change/" data-name="percentage calculator" data-text="percentage calculator percent of a number, ratio and percentage change. math">
+        <li><a class="tool-card" href="../../tools/percent-change/" data-tint="professional" data-text="percentage calculator percent of a number, ratio and percentage change. math">
         <span class="tool-ico" aria-hidden="true">％</span>
         <span class="tool-text"><strong>Percentage Calculator</strong><span>Percent of a number, ratio and percentage change.</span></span>
       </a></li>
-        <li><a class="tool-row" href="../../tools/date/" data-name="date calculator" data-text="date calculator calculate the difference between any two dates. date &amp; time">
+        <li><a class="tool-card" href="../../tools/date/" data-tint="school" data-text="date calculator calculate the difference between any two dates. date &amp; time">
         <span class="tool-ico" aria-hidden="true">📅</span>
         <span class="tool-text"><strong>Date Calculator</strong><span>Calculate the difference between any two dates.</span></span>
       </a></li>
@@ -124,7 +128,7 @@
   <footer>
     <div class="footer-inner">
       <div>
-        <div class="logo"><span class="logo-mark" aria-hidden="true"></span>ToolNest</div>
+        <div class="logo"><span class="logo-mark" aria-hidden="true">T</span>ToolNest</div>
         <p>Free tools for school, college and work. They run in your browser and need no signup.</p>
       </div>
       <div>
