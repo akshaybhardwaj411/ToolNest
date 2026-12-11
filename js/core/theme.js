@@ -18,7 +18,7 @@ function initTheme() {
   if (!button) return;
 
   button.textContent =
-    document.documentElement.dataset.theme === "dark" ? "☀" : "☾";
+    document.documentElement.dataset.theme === "light" ? "☾" : "☀";
 
   button.addEventListener("click", () => {
     const current = document.documentElement.dataset.theme;

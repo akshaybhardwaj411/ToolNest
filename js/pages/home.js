@@ -7,6 +7,8 @@ if (location.hash.startsWith("#tool-")) {
   location.replace("tools/" + location.hash.slice(6) + "/");
 }
 
+if (location.hash === "#search") setTimeout(() => $("search").focus(), 0);
+
 const rows = [...document.querySelectorAll("#searchResults .tool-card")];
 
 function search() {

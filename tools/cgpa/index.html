@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#070a13">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
   <meta name="description" content="Work out your semester SGPA, update your cumulative CGPA and convert it to percentage.">
   <title>SGPA and CGPA Calculator - Free Online Tool | ToolNest</title>
-  <script>try{var t=localStorage.getItem("toolnest-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("toolnest-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
   <link rel="stylesheet" href="../../css/app.css">
   <link rel="modulepreload" href="../../js/pages/tool.js">
   <link rel="modulepreload" href="../../js/core/boot.js">
@@ -27,9 +30,9 @@
 
       <div class="nav-right">
         <a class="nav-link" href="../../school/">School</a>
-        <a class="nav-link" href="../../college/">College</a>
+        <a class="nav-link" href="../../college/" aria-current="page">College</a>
         <a class="nav-link" href="../../professionals/">Professionals</a>
-        <button class="theme-btn" id="themeBtn" aria-label="Switch between light and dark theme">☾</button>
+        <button class="theme-btn" id="themeBtn" aria-label="Switch between light and dark theme">☀</button>
       </div>
     </nav>
   </header>
@@ -182,6 +185,14 @@
     </div>
     <div class="footer-base">© 2026 ToolNest. All rights reserved.</div>
   </footer>
+
+  <nav class="tabbar" aria-label="App navigation">
+    <a class="tab" href="../../index.html"><span aria-hidden="true">🏠</span>Home</a>
+    <a class="tab" href="../../school/"><span aria-hidden="true">✏️</span>School</a>
+    <a class="tab" href="../../college/" aria-current="page"><span aria-hidden="true">🎓</span>College</a>
+    <a class="tab" href="../../professionals/"><span aria-hidden="true">💼</span>Work</a>
+    <a class="tab" href="../../index.html#search"><span aria-hidden="true">🔎</span>Search</a>
+  </nav>
 
   <script type="module" src="../../js/pages/tool.js"></script>
 </body>
